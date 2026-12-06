@@ -25,6 +25,14 @@ Repo này chỉ gồm `index.html` + `README.md` nên GitHub Pages phục vụ t
 
 Mở `index.html` trực tiếp bằng trình duyệt (file://) cũng chạy được, trừ phát âm TTS phụ thuộc trình duyệt.
 
+## Khóa PIN trên máy
+
+- **Tùy chọn (opt-in):** lần đầu mở web, bạn được hỏi có muốn đặt mã PIN 4–6 chữ số hay không; chọn “Bỏ qua” thì web không hỏi lại. Cũng có thể đặt/đổi/tắt PIN bất cứ lúc nào ở mục **Sổ tay → Khóa PIN trên máy này**.
+- **Trên từng máy:** PIN chỉ áp dụng cho đúng trình duyệt/máy đã đặt — mỗi máy tự đặt PIN riêng, **không đồng bộ** giữa các máy. PIN được lưu dạng hash (SHA-256 + salt; bối cảnh không an toàn thì dùng hash dự phòng) ở khóa `localStorage` riêng `nihongoNotePinV1`, **không lưu PIN gốc** và không đụng vào dữ liệu học ở `nihongoNoteV2`.
+- **Theo phiên trình duyệt:** nhập đúng PIN một lần thì trong cùng phiên (session) không bị hỏi lại khi tải lại trang/chuyển mục; đóng trình duyệt mở lại (phiên mới) sẽ bị hỏi lại. Nút “Khóa ngay” khóa lại tức thì.
+- **Quên PIN:** ở màn hình khóa có mục “Quên PIN?” — xóa riêng khóa PIN và **giữ nguyên toàn bộ tiến độ học** (SRS, sổ tay, lịch sử thi), rồi đặt PIN mới hoặc bỏ qua.
+- **Nói thẳng về mức bảo vệ:** đây là khóa “lịch sự” để người khác cầm máy bạn không mở web xem ngay được — **không phải bảo mật thật**. Toàn bộ dữ liệu bài học nằm ngay trong file web, người rành kỹ thuật vẫn vượt qua được; đừng dùng PIN trùng với mật khẩu quan trọng nào.
+
 ## Nguồn dữ liệu & ghi công
 
 - **Danh sách Kanji theo cấp**: quy mô mục tiêu theo **Kanji Look & Learn** (N5–N4: 512 chữ), **Nihongo Soumatome Kanji N3** (~370 chữ) và **N2** (~700–800 chữ, bản này lấy 750). Việc chọn chữ đối chiếu chéo dữ liệu mở **KANJIDIC2** + danh sách JLPT **Waller/tanos** (CC BY): ưu tiên các chữ còn thiếu trong danh sách Waller/tanos đúng cấp, phần còn lại lấy chữ Jōyō theo cấp học kyōiku và tần suất báo chí trong KANJIDIC2. Nền 1.023 chữ đầu giữ nguyên phân cấp JLPT truyền thống (Test Content Specifications cũ trong KANJIDIC2) và không đổi vị trí để không xáo trộn tiến độ học đã lưu; 609 chữ bổ sung xếp vào các tuần nối tiếp (N4 tuần 7–10, N3 tuần 7, N2 tuần 7–12). JLPT không công bố danh sách chính thức từ sau 2010, nên mọi danh sách hiện hành đều là tái cấu trúc cộng đồng. Toàn bộ nội dung tiếng Việt (Hán-Việt, nghĩa, gợi nhớ, ví dụ) tự biên soạn, **không trích từ các sách trên**.
