@@ -36,6 +36,14 @@ input,select,textarea{font-family:inherit;font-size:15px;color:var(--text)}
 .navbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:500;color:var(--text)}
 .navbtn:hover{background:var(--surface2)}
 .navbtn.active{background:var(--brand);color:#fff}
+/* Sidebar sub-nav: sub-tab lồng ngay dưới tab chính trong sidebar */
+.subnav{display:none;flex-direction:column;gap:2px;margin:2px 0 8px 16px;padding-left:10px;border-left:2px solid var(--border)}
+.subnav.open{display:flex}
+.subbtn{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--muted)}
+.subbtn:hover{background:var(--surface2);color:var(--text)}
+.subbtn.active{background:var(--surface2);color:var(--brand);font-weight:700}
+/* Hàng sub-tab chỉ hiện trên mobile (desktop dùng sub-nav trong sidebar) */
+.chips.subtabs-row{display:none}
 .sidebar .spacer{flex:1}
 .side-note{font-size:12px;color:var(--muted);padding:8px 10px;line-height:1.5}
 main{flex:1;min-width:0;padding:22px 26px 90px;max-width:1080px;margin:0 auto;width:100%}
@@ -49,7 +57,8 @@ h1{font-size:26px;margin:0 0 4px}
 h2{font-size:20px;margin:22px 0 10px}
 .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
 /* Cards & dashboard */
-.badge.star{background:#fef3c7;color:#b45309;border:1px solid #f59e0b;font-size:13px;line-height:1;padding:2px 6px}
+.badge.star{background:#fef3c7;color:#FFB300;border:1px solid #f59e0b;font-size:13px;line-height:1;padding:2px 6px}
+.core-star{color:#FFB300;font-weight:800;text-shadow:0 0 6px rgba(255,179,0,.55)}
 .grid{display:grid;gap:14px}
 .grid.c2{grid-template-columns:repeat(2,1fr)}
 .grid.c3{grid-template-columns:repeat(3,1fr)}
@@ -151,6 +160,7 @@ textarea.ta{width:100%;padding:10px;border:1px solid var(--border);border-radius
 body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden}
 @media (max-width:1023px){
   .sidebar{display:none}
+  .chips.subtabs-row{display:flex}
   main{padding:14px 14px 96px}
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
   .topbar .logo{font-weight:800;font-size:18px;color:var(--brand2)}
@@ -177,8 +187,21 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <div class="logo jp">Nihongo Note<small>Học tiếng Nhật N5 ~ N2 — tự học mỗi ngày</small></div>
     <button class="navbtn active" data-nav="dashboard" type="button">🏠 Dashboard</button>
     <button class="navbtn" data-nav="kanji" type="button">🈳 Kanji</button>
+    <div class="subnav" data-subnav="kanji">
+      <button class="subbtn" data-ksub="radicals" type="button">🧩 Bộ thủ (214)</button>
+      <button class="subbtn" data-ksub="explorer" type="button">🈳 Kanji theo cấp độ</button>
+      <button class="subbtn" data-ksub="review" type="button">🔁 Ôn tập</button>
+    </div>
     <button class="navbtn" data-nav="vocab" type="button">📚 Từ vựng</button>
+    <div class="subnav" data-subnav="vocab">
+      <button class="subbtn" data-vsub="theory" type="button">📚 Lý thuyết</button>
+      <button class="subbtn" data-vsub="review" type="button">📝 Ôn tập (Moji-Goi)</button>
+    </div>
     <button class="navbtn" data-nav="grammar" type="button">✏️ Ngữ pháp</button>
+    <div class="subnav" data-subnav="grammar">
+      <button class="subbtn" data-gsub="theory" type="button">✏️ Lý thuyết</button>
+      <button class="subbtn" data-gsub="review" type="button">📝 Ôn tập (Bunpou)</button>
+    </div>
     <button class="navbtn" data-nav="notebook" type="button">📓 Sổ tay</button>
     <button class="navbtn" data-nav="settings" type="button">⚙️ Cài đặt</button>
     <div class="spacer"></div>
@@ -189,7 +212,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <section class="view active" id="view-dashboard">
       <h1>Hôm nay học gì?</h1>
       <p class="sub">Ôn đúng lịch quên (SRS) quan trọng hơn học nhiều. Hãy dọn sạch hàng chờ ôn trước khi học chữ mới.</p>
-      <p class="muted">★ = cốt lõi, ưu tiên học trước.</p>
+      <p class="muted"><span class="core-star">★</span> = cốt lõi, ưu tiên học trước.</p>
       <div class="grid c3">
         <div class="card"><h3>⏰ Đến hạn ôn hôm nay</h3><div class="big-num" id="dash-due">0</div><p class="muted">chữ đã đến lịch ôn lại</p><button class="btn accent" id="btn-review-due" type="button">Ôn ngay</button></div>
         <div class="card"><h3>🔥 Chuỗi ngày học (streak)</h3><div class="big-num" id="dash-streak">0</div><p class="muted">ngày liên tiếp có học/ôn</p><p class="muted" id="dash-today-count"></p></div>
@@ -205,7 +228,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <section class="view" id="view-kanji">
       <h1>🈳 Kanji</h1>
       <p class="sub">Ba phần: <strong>Bộ thủ (214)</strong> để nắm nền tảng, <strong>Kanji theo cấp độ</strong> để tra cứu &amp; học theo tuần, và <strong>Ôn tập</strong> (flashcard SRS, gõ cách đọc, luyện thi JLPT).</p>
-      <div class="chips" id="kanji-subtabs" style="margin:0 0 16px">
+      <div class="chips subtabs-row" style="margin:0 0 16px">
         <button class="chip" data-ksub="radicals" type="button">🧩 Bộ thủ (214)</button>
         <button class="chip active" data-ksub="explorer" type="button">🈳 Kanji theo cấp độ</button>
         <button class="chip" data-ksub="review" type="button">🔁 Ôn tập</button>
@@ -216,7 +239,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <div class="filters">
         <input class="searchbar" id="rad-search" type="search" placeholder="🔍 Tìm bộ thủ: 人, Nhân, người, 休...">
         <div class="chips" id="rad-cats"></div>
-        <div class="chips"><label class="toggle" title="Chỉ hiển thị bộ thủ cốt lõi — ưu tiên học trước, xuất hiện nhiều trong Kanji từ N3 trở lên"><input type="checkbox" id="rad-core-only"> ★ Cốt lõi</label><span class="muted" id="rad-count"></span></div>
+        <div class="chips"><label class="toggle" title="Chỉ hiển thị bộ thủ cốt lõi — ưu tiên học trước, xuất hiện nhiều trong Kanji từ N3 trở lên"><input type="checkbox" id="rad-core-only"> <span class="core-star">★</span> Cốt lõi</label><span class="muted" id="rad-count"></span></div>
       </div>
       <p class="muted" id="rad-tip"></p>
       <div class="rgrid" id="rad-grid"></div>
@@ -260,7 +283,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <div id="study-area" style="margin-top:16px"></div>
       <div class="card" style="margin-top:22px">
         <h3>🧪 Thi thử mini bám cấu trúc JLPT như thế nào?</h3>
-        <p class="muted" style="font-size:14px;line-height:1.7">Đề thi thật JLPT gồm các phần <strong>文字・語彙</strong> (chữ &amp; từ vựng: đọc Kanji, chọn chữ, điền từ theo ngữ cảnh, diễn đạt lại, cách dùng), <strong>文法</strong> (chọn dạng ngữ pháp, sắp xếp câu ★, ngữ pháp trong đoạn văn), <strong>読解</strong> (đọc hiểu) và <strong>聴解</strong> (nghe hiểu). Đề mini ở đây giữ đúng thứ tự và tỉ lệ dạng bài đó nhưng rút gọn còn khoảng 26–28 câu: Moji-Goi 10 câu · Ngữ pháp 8 câu · Đọc hiểu 2 bài (4–6 câu) · Nghe hiểu 4 câu. Thời gian: N5/N4 — 25 phút, N3/N2 — 35 phút (đề thật dài hơn nhiều; đây là tỉ lệ thu nhỏ để luyện trong một phiên ngắn).</p>
+        <p class="muted" style="font-size:14px;line-height:1.7">Đề thi thật JLPT gồm các phần <strong>文字・語彙</strong> (chữ &amp; từ vựng: đọc Kanji, chọn chữ, điền từ theo ngữ cảnh, diễn đạt lại, cách dùng), <strong>文法</strong> (chọn dạng ngữ pháp, sắp xếp câu <span class="core-star">★</span>, ngữ pháp trong đoạn văn), <strong>読解</strong> (đọc hiểu) và <strong>聴解</strong> (nghe hiểu). Đề mini ở đây giữ đúng thứ tự và tỉ lệ dạng bài đó nhưng rút gọn còn khoảng 26–28 câu: Moji-Goi 10 câu · Ngữ pháp 8 câu · Đọc hiểu 2 bài (4–6 câu) · Nghe hiểu 4 câu. Thời gian: N5/N4 — 25 phút, N3/N2 — 35 phút (đề thật dài hơn nhiều; đây là tỉ lệ thu nhỏ để luyện trong một phiên ngắn).</p>
         <p class="muted" style="font-size:14px;line-height:1.7"><strong>Chấm điểm:</strong> báo cáo cho % đúng của từng phần và toàn bài. Mốc “đạt” mô phỏng theo cách JLPT xét điểm sàn từng phần: toàn bài ≥ 60% <em>và</em> mỗi phần ≥ 40%. Đây là <strong>ước lượng thu nhỏ phục vụ tự luyện</strong>, không phải thang điểm chính thức của JLPT (điểm thật được chuẩn hoá theo độ khó từng kỳ). Câu hỏi được sinh tự động từ dữ liệu của web; đoạn văn đọc hiểu và câu nghe do Nihongo Note tự biên soạn, phát âm bằng giọng đọc của trình duyệt (TTS).</p>
       </div>
     
@@ -272,7 +295,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <!-- VOCAB -->
     <section class="view" id="view-vocab">
       <h1>📚 Từ vựng</h1>
-      <div class="chips" id="vocab-subtabs" style="margin:0 0 16px">
+      <div class="chips subtabs-row" style="margin:0 0 16px">
         <button class="chip active" data-vsub="theory" type="button">📚 Lý thuyết</button>
         <button class="chip" data-vsub="review" type="button">📝 Ôn tập (Moji-Goi)</button>
       </div>
@@ -296,7 +319,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <!-- GRAMMAR -->
     <section class="view" id="view-grammar">
       <h1>✏️ Ngữ pháp</h1>
-      <div class="chips" id="grammar-subtabs" style="margin:0 0 16px">
+      <div class="chips subtabs-row" style="margin:0 0 16px">
         <button class="chip active" data-gsub="theory" type="button">✏️ Lý thuyết</button>
         <button class="chip" data-gsub="review" type="button">📝 Ôn tập (Bunpou)</button>
       </div>
@@ -310,7 +333,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     
       </div>
       <div id="gsub-review" style="display:none">
-        <p class="sub">Ôn tập ngữ pháp theo đúng dạng bài <strong>文法 (Bunpou)</strong> trong đề JLPT: chọn dạng ngữ pháp, sắp xếp câu ★ （文の組み立て）, ngữ pháp trong đoạn văn （文章の文法）. Panel luyện tập bên dưới là panel dùng chung của cả web — mở rộng ra còn có “Trộn tất cả” (đủ 10 dạng bài), đọc hiểu, nghe hiểu và thi thử mini.</p>
+        <p class="sub">Ôn tập ngữ pháp theo đúng dạng bài <strong>文法 (Bunpou)</strong> trong đề JLPT: chọn dạng ngữ pháp, sắp xếp câu <span class="core-star">★</span> （文の組み立て）, ngữ pháp trong đoạn văn （文章の文法）. Panel luyện tập bên dưới là panel dùng chung của cả web — mở rộng ra còn có “Trộn tất cả” (đủ 10 dạng bài), đọc hiểu, nghe hiểu và thi thử mini.</p>
         <p><button class="btn ghost sm" data-open-full type="button">🌐 Mở panel đầy đủ (đọc hiểu · nghe hiểu · thi thử mini)</button></p>
         <div id="grammar-review-host"></div>
       </div>
@@ -437,9 +460,13 @@ function rate(ch, grade){
 /* ============ Navigation ============
    Tab chính: Dashboard → Kanji → Từ vựng → Ngữ pháp → Sổ tay → Cài đặt.
    Kanji có 3 sub-tab (Bộ thủ / Kanji theo cấp độ / Ôn tập); Từ vựng và
-   Ngữ pháp mỗi mục 2 sub-tab (Lý thuyết / Ôn tập). Panel Ôn tập là MỘT
-   khối DOM duy nhất (#study-panel), được di chuyển (appendChild) vào
-   host của sub-tab Ôn tập đang mở — không nhân đôi logic. */
+   Ngữ pháp mỗi mục 2 sub-tab (Lý thuyết / Ôn tập). Sub-tab nằm trong
+   SIDEBAR bên trái (khối .subnav lồng dưới tab chính, chỉ mở khối của
+   mục đang active); trên mobile (sidebar ẩn) thì hiện một hàng sub-tab
+   gọn (.subtabs-row) ở đầu nội dung — cả hai dùng chung hooks
+   data-ksub/data-vsub/data-gsub nên trạng thái active luôn đồng bộ.
+   Panel Ôn tập là MỘT khối DOM duy nhất (#study-panel), được di chuyển
+   (appendChild) vào host của sub-tab Ôn tập đang mở — không nhân đôi logic. */
 let currentView='dashboard';
 let kanjiSub='explorer', vocabSub='theory', grammarSub='theory';
 let panelHost='kanji';
@@ -447,6 +474,7 @@ function navigate(view){
   currentView=view;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+view));
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===view));
+  document.querySelectorAll('.subnav').forEach(s=>s.classList.toggle('open', s.dataset.subnav===view));
   window.scrollTo({top:0});
   if(view==='dashboard') renderDashboard();
   if(view==='kanji') renderKanjiSub();
@@ -955,7 +983,7 @@ function genOrdering(lv){
   if(!pool.length) return null;
   const {src, chunks}=pickR(pool);
   return makeQ('grammar','ordering','Sắp xếp câu （★)',
-    `Sắp xếp các đoạn để tạo thành câu đúng. Đoạn nào ở vị trí <strong>★</strong>?<div class="starframe jp">＿＿ ＿＿ <span style="color:var(--accent)">★</span> ＿＿</div>`,
+    `Sắp xếp các đoạn để tạo thành câu đúng. Đoạn nào ở vị trí <strong class="core-star">★</strong>?<div class="starframe jp">＿＿ ＿＿ <span class="core-star">★</span> ＿＿</div>`,
     chunks[2], [chunks[0], chunks[1], chunks[3]], true,
     { explain:`Câu đúng: ${src.ex} (${src.exVi})`, review:`<span class="jp">${esc(src.ex)}</span><br>${esc(src.exVi)}` });
 }
@@ -1273,7 +1301,7 @@ function renderRadicals(){
   });
   $('rad-count').textContent=`Hiển thị ${items.length}/${RADICALS.length} bộ`;
   $('rad-grid').innerHTML=items.map(r=>{ const [num,ch,name,strokes,desc,examples,isCore]=r;
-    return `<div class="rcard"><div><span class="rc jp">${esc(ch.split('(')[0].trim())}</span> <span class="rn">${esc(name)}</span> ${isCore?'<span class="badge star" title="Bộ cốt lõi" aria-label="Bộ cốt lõi">★</span>':''}</div>
+    return `<div class="rcard"><div><span class="rc jp">${esc(ch.split('(')[0].trim())}</span> <span class="rn">${esc(name)}</span> ${isCore?'<span class="badge star core-star" title="Bộ cốt lõi" aria-label="Bộ cốt lõi">★</span>':''}</div>
     <div class="muted">Bộ số ${num} · ${strokes} nét</div><div class="rd">${esc(desc)}</div><div class="rd jp">Ví dụ: ${esc(examples)}</div></div>`; }).join('') || '<p class="muted">Không tìm thấy bộ thủ nào.</p>';
 }
 $('rad-search').addEventListener('input', renderRadicals);

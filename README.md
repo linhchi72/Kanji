@@ -19,7 +19,9 @@ Web tĩnh (1 file `index.html` duy nhất, không cần build, không cần serv
   - **Từ vựng** có 2 sub-tab: **Lý thuyết** (tra cứu theo cấp/chủ đề) · **Ôn tập** (các dạng bài *文字・語彙 — Moji-Goi*: điền từ theo ngữ cảnh, diễn đạt lại, cách dùng/cụm từ đi kèm).
   - **Ngữ pháp** có 2 sub-tab: **Lý thuyết** (tra cứu mẫu câu) · **Ôn tập** (các dạng bài *文法 — Bunpou*: chọn dạng ngữ pháp, sắp xếp câu ★, ngữ pháp trong đoạn văn).
   - Panel luyện tập là **một panel dùng chung**: từ sub-tab Ôn tập của Từ vựng/Ngữ pháp có nút mở panel đầy đủ (trộn tất cả 10 dạng bài, đọc hiểu, nghe hiểu, thi thử mini) — panel này nằm ở Kanji → Ôn tập và được liên kết sang, không nhân đôi.
+  - Các sub-tab nằm **ngay trong sidebar bên trái**, lồng dưới tab chính tương ứng (chỉ khối của mục đang mở mới xổ xuống); trên điện thoại (sidebar ẩn) sub-tab hiện thành một hàng gọn ở đầu nội dung. Vùng nội dung chính không còn thanh sub-tab nữa.
   - **Sổ tay** chỉ còn ghi chú cá nhân. Mọi công tắc hiển thị (chế độ tối, hiện bản dịch ví dụ) và quản lý khóa PIN nằm ở tab **Cài đặt**; sidebar bên trái chỉ còn điều hướng.
+  - Dấu **★** (cốt lõi) được tô **vàng gold (#FFB300)** cho dễ nhìn — áp dụng ở huy hiệu bộ thủ, chip lọc “★ Cốt lõi”, dòng chú giải ở Dashboard và cả vị trí ★ trong câu hỏi sắp xếp câu.
 
 ## Cách dùng với GitHub Pages
 
