@@ -26,9 +26,9 @@ Web tĩnh (1 file `index.html` duy nhất, không cần build, không cần serv
 
     | Khu vực | Nhãn cũ | Nhãn mới |
     |---|---|---|
-    | Huy hiệu trạng thái (thẻ Kanji + Dashboard) | Đang học | ▶ Học |
-    | | Đã thuộc | ✓ DONE |
-    | | Đến hạn ôn | ↻ DUE |
+    | Huy hiệu trạng thái (thẻ Kanji + Dashboard) | Đang học | ▶ Learning |
+    | | Đã thuộc | ✓ Done |
+    | | Đến hạn ôn | ↻ Due |
     | Sub-tab Kanji | Bộ thủ (214) | Bộ thủ |
     | | Kanji theo cấp độ | Theo cấp |
     | Sub-tab Từ vựng / Ngữ pháp | Ôn tập (Moji-Goi) / Ôn tập (Bunpou) | Ôn tập |

@@ -570,7 +570,7 @@ function renderDashboard(){
     const s=levelStats(lv); const pct=s.total?Math.round(s.mastered/s.total*100):0; const pctSeen=s.total?Math.round(s.seen/s.total*100):0;
     return `<div class="card"><h3>${lv} — ${s.total} chữ</h3>
       <div class="progress"><i style="width:${pct}%"></i></div>
-      <p class="muted" title="Đã thuộc hẳn (ôn ≥ 21 ngày) · Đã học · Đến hạn ôn">✓ DONE ${s.mastered}/${s.total} (${pct}%) · ▶ Học ${s.seen} (${pctSeen}%) · ↻ DUE ${s.due}</p>
+      <p class="muted" title="Đã thuộc hẳn (ôn ≥ 21 ngày) · Đã học · Đến hạn ôn">✓ Done ${s.mastered}/${s.total} (${pct}%) · ▶ Learning ${s.seen} (${pctSeen}%) · ↻ Due ${s.due}</p>
       <button class="btn sm" data-goto-study="${lv}" type="button" title="Học / ôn cấp ${lv}">Học ${lv}</button>
       <button class="btn ghost sm" data-goto-kanji="${lv}" type="button" title="Xem danh sách Kanji ${lv}">Danh sách</button></div>`;
   }).join('');
@@ -606,9 +606,9 @@ function setKanjiLevel(lv){
 document.querySelectorAll('#kanji-level-chips .chip').forEach(c=>c.addEventListener('click',()=>{ setKanjiLevel(c.dataset.level); renderKanji(); }));
 ['kanji-search','kanji-week-sel','kanji-topic-sel'].forEach(id=>{ $(id).addEventListener('input', renderKanji); $(id).addEventListener('change', renderKanji); });
 function statusBadge(e){
-  if(isMastered(e.char)) return '<span class="badge mastered" title="Đã thuộc (chu kỳ ôn ≥ 21 ngày)">✓ DONE</span>';
-  if(isDue(e.char)) return '<span class="badge due" title="Đến hạn ôn">↻ DUE</span>';
-  if(prog(e.char)) return '<span class="badge" title="Đang học">▶ Học</span>';
+  if(isMastered(e.char)) return '<span class="badge mastered" title="Đã thuộc (chu kỳ ôn ≥ 21 ngày)">✓ Done</span>';
+  if(isDue(e.char)) return '<span class="badge due" title="Đến hạn ôn">↻ Due</span>';
+  if(prog(e.char)) return '<span class="badge" title="Đang học">▶ Learning</span>';
   return '';
 }
 function renderKanji(){
