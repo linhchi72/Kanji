@@ -155,8 +155,8 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
   .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
   .topbar .logo{font-weight:800;font-size:18px;color:var(--brand2)}
   [data-theme="dark"] .topbar .logo{color:var(--text)}
-  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);z-index:30;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
-  .bottomnav button{flex:1;background:none;border:0;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 0 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);z-index:30;padding:6px 2px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+  .bottomnav button{flex:1 0 auto;min-width:54px;background:none;border:0;font-size:10.5px;font-weight:600;color:var(--muted);padding:6px 0 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
   .bottomnav button .ic{font-size:19px}
   .bottomnav button.active{color:var(--brand)}
   .grid.c3,.grid.c4{grid-template-columns:repeat(2,1fr)}
@@ -177,14 +177,11 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <div class="logo jp">Nihongo Note<small>Học tiếng Nhật N5 ~ N2 — tự học mỗi ngày</small></div>
     <button class="navbtn active" data-nav="dashboard" type="button">🏠 Trang chủ</button>
     <button class="navbtn" data-nav="kanji" type="button">🈳 Kanji</button>
-    <button class="navbtn" data-nav="study" type="button">🔁 Ôn tập &amp; Luyện thi</button>
-    <button class="navbtn" data-nav="radicals" type="button">🧩 214 Bộ thủ</button>
     <button class="navbtn" data-nav="vocab" type="button">📚 Từ vựng</button>
     <button class="navbtn" data-nav="grammar" type="button">✏️ Ngữ pháp</button>
     <button class="navbtn" data-nav="notebook" type="button">📓 Sổ tay</button>
+    <button class="navbtn" data-nav="settings" type="button">⚙️ Cài đặt</button>
     <div class="spacer"></div>
-    <label class="toggle" style="padding:4px 10px"><input type="checkbox" id="chk-theme"> Chế độ tối</label>
-    <label class="toggle" style="padding:4px 10px"><input type="checkbox" id="chk-showvi" checked> Hiện bản dịch ví dụ</label>
     <div class="side-note">Dữ liệu Kanji: quy mô theo Kanji Look &amp; Learn (N5–N4: 512 chữ) và Soumatome Kanji N3 (~370), N2 (~700–800); việc chọn chữ đối chiếu chéo dữ liệu mở KANJIDIC2 + danh sách JLPT Waller/tanos (CC BY); âm–nét theo KANJIDIC2. Toàn bộ nội dung tiếng Việt (Hán-Việt, nghĩa, gợi nhớ, ví dụ) do Nihongo Note tự biên soạn, không trích từ các sách trên.</div>
   </aside>
   <main>
@@ -204,9 +201,29 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <div class="grid c2" id="dash-weeks"></div>
     </section>
 
-    <!-- KANJI EXPLORER -->
+        <!-- KANJI -->
     <section class="view" id="view-kanji">
-      <h1>Kanji theo cấp độ</h1>
+      <h1>🈳 Kanji</h1>
+      <p class="sub">Ba phần: <strong>Bộ thủ (214)</strong> để nắm nền tảng, <strong>Kanji theo cấp độ</strong> để tra cứu &amp; học theo tuần, và <strong>Ôn tập</strong> (flashcard SRS, gõ cách đọc, luyện thi JLPT).</p>
+      <div class="chips" id="kanji-subtabs" style="margin:0 0 16px">
+        <button class="chip" data-ksub="radicals" type="button">🧩 Bộ thủ (214)</button>
+        <button class="chip active" data-ksub="explorer" type="button">🈳 Kanji theo cấp độ</button>
+        <button class="chip" data-ksub="review" type="button">🔁 Ôn tập</button>
+      </div>
+      <div id="ksub-radicals" style="display:none">
+      <h2 style="margin-top:0">214 Bộ thủ Kangxi</h2>
+      <p class="sub">Nền tảng để đoán nghĩa chữ mới. Tìm theo bộ, tên Hán-Việt, mô tả hoặc chữ ví dụ.</p>
+      <div class="filters">
+        <input class="searchbar" id="rad-search" type="search" placeholder="🔍 Tìm bộ thủ: 人, Nhân, người, 休...">
+        <div class="chips" id="rad-cats"></div>
+        <div class="chips"><label class="toggle" title="Chỉ hiển thị bộ thủ cốt lõi — ưu tiên học trước, xuất hiện nhiều trong Kanji từ N3 trở lên"><input type="checkbox" id="rad-core-only"> ★ Cốt lõi</label><span class="muted" id="rad-count"></span></div>
+      </div>
+      <p class="muted" id="rad-tip"></p>
+      <div class="rgrid" id="rad-grid"></div>
+    
+      </div>
+      <div id="ksub-explorer">
+      <h2 style="margin-top:0">Kanji theo cấp độ</h2>
       <p class="sub">Tìm theo chữ, âm Hán-Việt (gõ không dấu cũng được), nghĩa, On/Kun. Bấm vào thẻ để xem chi tiết và tập viết.</p>
       <div class="filters">
         <input class="searchbar" id="kanji-search" type="search" placeholder="🔍 Tìm: 日, NHẬT, nhat, ngày, ニチ, ひ...">
@@ -222,11 +239,12 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       </div>
       <div id="kanji-soon" class="empty" style="display:none">Không tìm thấy chữ nào khớp với bộ lọc hiện tại — hãy thử bỏ bớt điều kiện lọc.</div>
       <div class="kgrid" id="kanji-grid"></div>
-    </section>
-
-    <!-- STUDY -->
-    <section class="view" id="view-study">
-      <h1>Ôn tập &amp; Luyện thi JLPT</h1>
+    
+      </div>
+      <div id="ksub-review" style="display:none">
+        <div id="kanji-review-host">
+      <div id="study-panel">
+      <h2 style="margin-top:0">Ôn tập &amp; Luyện thi JLPT</h2>
       <p class="sub">Ba cách ôn: <strong>Flashcard SRS</strong> (tự chấm Quên/Khó/Được/Dễ, hệ thống tự hẹn ngày ôn lại) và <strong>Gõ cách đọc</strong>; <strong>Luyện theo dạng bài</strong> — làm từng câu theo đúng các dạng bài của đề JLPT, có giải thích ngay; <strong>Thi thử mini</strong> — đề rút gọn theo cấu trúc JLPT thật, bấm giờ, chấm điểm từng phần khi nộp bài.</p>
       <div class="chips" style="margin-bottom:12px">
         <select class="sel" id="study-level" aria-label="Cấp độ ôn tập"><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="ALL">Tất cả (N5–N2)</option></select>
@@ -245,24 +263,20 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
         <p class="muted" style="font-size:14px;line-height:1.7">Đề thi thật JLPT gồm các phần <strong>文字・語彙</strong> (chữ &amp; từ vựng: đọc Kanji, chọn chữ, điền từ theo ngữ cảnh, diễn đạt lại, cách dùng), <strong>文法</strong> (chọn dạng ngữ pháp, sắp xếp câu ★, ngữ pháp trong đoạn văn), <strong>読解</strong> (đọc hiểu) và <strong>聴解</strong> (nghe hiểu). Đề mini ở đây giữ đúng thứ tự và tỉ lệ dạng bài đó nhưng rút gọn còn khoảng 26–28 câu: Moji-Goi 10 câu · Ngữ pháp 8 câu · Đọc hiểu 2 bài (4–6 câu) · Nghe hiểu 4 câu. Thời gian: N5/N4 — 25 phút, N3/N2 — 35 phút (đề thật dài hơn nhiều; đây là tỉ lệ thu nhỏ để luyện trong một phiên ngắn).</p>
         <p class="muted" style="font-size:14px;line-height:1.7"><strong>Chấm điểm:</strong> báo cáo cho % đúng của từng phần và toàn bài. Mốc “đạt” mô phỏng theo cách JLPT xét điểm sàn từng phần: toàn bài ≥ 60% <em>và</em> mỗi phần ≥ 40%. Đây là <strong>ước lượng thu nhỏ phục vụ tự luyện</strong>, không phải thang điểm chính thức của JLPT (điểm thật được chuẩn hoá theo độ khó từng kỳ). Câu hỏi được sinh tự động từ dữ liệu của web; đoạn văn đọc hiểu và câu nghe do Nihongo Note tự biên soạn, phát âm bằng giọng đọc của trình duyệt (TTS).</p>
       </div>
-    </section>
-
-    <!-- RADICALS -->
-    <section class="view" id="view-radicals">
-      <h1>214 Bộ thủ Kangxi</h1>
-      <p class="sub">Nền tảng để đoán nghĩa chữ mới. Tìm theo bộ, tên Hán-Việt, mô tả hoặc chữ ví dụ.</p>
-      <div class="filters">
-        <input class="searchbar" id="rad-search" type="search" placeholder="🔍 Tìm bộ thủ: 人, Nhân, người, 休...">
-        <div class="chips" id="rad-cats"></div>
-        <div class="chips"><label class="toggle" title="Chỉ hiển thị bộ thủ cốt lõi — ưu tiên học trước, xuất hiện nhiều trong Kanji từ N3 trở lên"><input type="checkbox" id="rad-core-only"> ★ Cốt lõi</label><span class="muted" id="rad-count"></span></div>
+    
       </div>
-      <p class="muted" id="rad-tip"></p>
-      <div class="rgrid" id="rad-grid"></div>
+        </div>
+      </div>
     </section>
 
     <!-- VOCAB -->
     <section class="view" id="view-vocab">
-      <h1>Từ vựng (N5 ~ N2)</h1>
+      <h1>📚 Từ vựng</h1>
+      <div class="chips" id="vocab-subtabs" style="margin:0 0 16px">
+        <button class="chip active" data-vsub="theory" type="button">📚 Lý thuyết</button>
+        <button class="chip" data-vsub="review" type="button">📝 Ôn tập (Moji-Goi)</button>
+      </div>
+      <div id="vsub-theory">
       <p class="sub">1.417 từ vựng cốt lõi theo cấp độ và chủ đề, kèm cụm từ đi kèm và ví dụ song ngữ (N5: 374 · N4: 311 · N3: 367 · N2: 365). Phạm vi theo các bộ giáo trình phổ biến (Minna no Nihongo, Soumatome, Shinkanzen Master).</p>
       <div class="filters">
         <input class="searchbar" id="vocab-search" type="search" placeholder="🔍 Tìm từ vựng: 準備, junbi, chuẩn bị...">
@@ -270,17 +284,36 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
         <select class="sel" id="vocab-topic-sel" aria-label="Lọc từ vựng theo chủ đề"></select>
       </div>
       <div id="vocab-list"></div>
+    
+      </div>
+      <div id="vsub-review" style="display:none">
+        <p class="sub">Ôn tập từ vựng theo đúng dạng bài <strong>文字・語彙 (Moji-Goi)</strong> trong đề JLPT: điền từ theo ngữ cảnh, diễn đạt lại （言い換え）, cách dùng / cụm từ đi kèm. Panel luyện tập bên dưới là panel dùng chung của cả web — mở rộng ra còn có “Trộn tất cả” (đủ 10 dạng bài), đọc hiểu, nghe hiểu và thi thử mini.</p>
+        <p><button class="btn ghost sm" data-open-full type="button">🌐 Mở panel đầy đủ (đọc hiểu · nghe hiểu · thi thử mini)</button></p>
+        <div id="vocab-review-host"></div>
+      </div>
     </section>
 
     <!-- GRAMMAR -->
     <section class="view" id="view-grammar">
-      <h1>Ngữ pháp (N5 ~ N2)</h1>
+      <h1>✏️ Ngữ pháp</h1>
+      <div class="chips" id="grammar-subtabs" style="margin:0 0 16px">
+        <button class="chip active" data-gsub="theory" type="button">✏️ Lý thuyết</button>
+        <button class="chip" data-gsub="review" type="button">📝 Ôn tập (Bunpou)</button>
+      </div>
+      <div id="gsub-theory">
       <p class="sub">317 mẫu ngữ pháp cốt lõi theo cấp độ, có cấu trúc, sắc thái và ví dụ kèm bản dịch (N5: 64 · N4: 71 · N3: 76 · N2: 106). Phạm vi theo các bộ giáo trình phổ biến (Minna no Nihongo, Soumatome, Shinkanzen Master).</p>
       <div class="filters">
         <input class="searchbar" id="grammar-search" type="search" placeholder="🔍 Tìm mẫu câu: てもいい, được phép, phải...">
         <div class="chips" id="grammar-tabs"></div>
       </div>
       <div id="grammar-list"></div>
+    
+      </div>
+      <div id="gsub-review" style="display:none">
+        <p class="sub">Ôn tập ngữ pháp theo đúng dạng bài <strong>文法 (Bunpou)</strong> trong đề JLPT: chọn dạng ngữ pháp, sắp xếp câu ★ （文の組み立て）, ngữ pháp trong đoạn văn （文章の文法）. Panel luyện tập bên dưới là panel dùng chung của cả web — mở rộng ra còn có “Trộn tất cả” (đủ 10 dạng bài), đọc hiểu, nghe hiểu và thi thử mini.</p>
+        <p><button class="btn ghost sm" data-open-full type="button">🌐 Mở panel đầy đủ (đọc hiểu · nghe hiểu · thi thử mini)</button></p>
+        <div id="grammar-review-host"></div>
+      </div>
     </section>
 
     <!-- NOTEBOOK -->
@@ -301,8 +334,20 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
         <button class="btn" id="btn-note-add" type="button">＋ Lưu vào sổ tay</button>
       </div>
       <div id="note-list"></div>
-      <div class="card" style="margin-top:16px">
-        <h3>🔒 Khóa PIN trên máy này</h3>
+    
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <h1>⚙️ Cài đặt</h1>
+      <p class="sub">Tuỳ chọn hiển thị và khóa PIN. Các tuỳ chọn hiển thị được lưu ngay trên trình duyệt này.</p>
+      <div class="card" style="margin-bottom:16px">
+        <h3>🎛️ Hiển thị</h3>
+        <p><label class="toggle"><input type="checkbox" id="chk-theme"> Chế độ tối</label></p>
+        <p><label class="toggle"><input type="checkbox" id="chk-showvi" checked> Hiện bản dịch ví dụ</label></p>
+      </div>
+      <div class="card">
+        <h3>🔒 Mã PIN</h3>
         <div id="pin-card-body"></div>
       </div>
     </section>
@@ -312,11 +357,10 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
 <nav class="bottomnav" id="bottomnav">
   <button data-nav="dashboard" class="active" type="button"><span class="ic">🏠</span>Trang chủ</button>
   <button data-nav="kanji" type="button"><span class="ic">🈳</span>Kanji</button>
-  <button data-nav="study" type="button"><span class="ic">🔁</span>Ôn tập</button>
-  <button data-nav="radicals" type="button"><span class="ic">🧩</span>Bộ thủ</button>
   <button data-nav="vocab" type="button"><span class="ic">📚</span>Từ vựng</button>
   <button data-nav="grammar" type="button"><span class="ic">✏️</span>Ngữ pháp</button>
   <button data-nav="notebook" type="button"><span class="ic">📓</span>Sổ tay</button>
+  <button data-nav="settings" type="button"><span class="ic">⚙️</span>Cài đặt</button>
 </nav>
 
 <div class="modalwrap" id="modalwrap">
@@ -325,33 +369,14 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
 
 <div class="pinwrap" id="pin-overlay">
   <div class="pincard" id="pin-panel">
-    <div id="pin-setup" style="display:none">
-      <div style="font-size:40px">🔒</div>
-      <h2>Đặt mã PIN bảo vệ</h2>
-      <p class="muted" style="line-height:1.6">Đặt một mã PIN 4–6 chữ số cho trình duyệt/máy này. Lần mở web sau, bạn sẽ cần nhập PIN mới vào học được. Đây là khóa “lịch sự” trên từng máy — không đồng bộ giữa các máy và không phải bảo mật tuyệt đối.</p>
-      <input class="pininput" id="pin-setup-1" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN 4–6 số" aria-label="Mã PIN mới">
-      <input class="pininput" id="pin-setup-2" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Nhập lại PIN" aria-label="Nhập lại mã PIN">
-      <div class="pinerr" id="pin-setup-err"></div>
-      <button class="btn" id="btn-pin-setup" type="button" style="width:100%;justify-content:center">Đặt PIN &amp; vào học</button>
-      <div style="height:10px"></div>
-      <button class="btn ghost" id="btn-pin-skip" type="button" style="width:100%;justify-content:center">Bỏ qua — không dùng khóa PIN</button>
-    </div>
-    <div id="pin-lock" style="display:none">
+    <div id="pin-lock">
       <div style="font-size:40px">🔒</div>
       <h2>Nhập mã PIN</h2>
-      <p class="muted">Web đang khóa trên máy này. Nhập PIN để tiếp tục học.</p>
+      <p class="muted">Web đang khóa. Nhập mã PIN do admin cấp để tiếp tục học.</p>
       <input class="pininput" id="pin-lock-input" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="••••" aria-label="Mã PIN">
       <div class="pinerr" id="pin-lock-err"></div>
       <button class="btn" id="btn-pin-unlock" type="button" style="width:100%;justify-content:center">Mở khóa</button>
-      <p style="margin:14px 0 0"><a href="#" id="pin-forgot-link">Quên PIN?</a></p>
-      <div id="pin-forgot" style="display:none;text-align:left;margin-top:10px">
-        <p class="muted" style="line-height:1.6">Khóa PIN chỉ nằm trên trình duyệt/máy này và chỉ để tránh người khác tình cờ mở web — không phải bảo mật thật. Nếu quên PIN, bạn có thể xóa riêng khóa PIN: <strong>tiến độ học (SRS, sổ tay, lịch sử thi) được giữ nguyên</strong>, sau đó bạn đặt PIN mới hoặc bỏ qua.</p>
-        <button class="btn ghost sm" id="btn-pin-forgot-1" type="button">Xóa khóa PIN (giữ nguyên tiến độ học)</button>
-        <div id="pin-forgot-confirm" style="display:none;margin-top:10px">
-          <p class="muted">Bạn chắc chắn muốn xóa khóa PIN trên máy này chứ?</p>
-          <button class="btn accent sm" id="btn-pin-forgot-2" type="button">Tôi chắc chắn — xóa khóa PIN</button>
-        </div>
-      </div>
+      <p class="muted" style="margin-top:14px;line-height:1.6">Quên mã PIN? Liên hệ admin để được cấp lại.</p>
     </div>
   </div>
 </div>
@@ -409,22 +434,79 @@ function rate(ch, grade){
   store.progress[ch]=p; markStudied(1); return p;
 }
 
-/* ============ Navigation ============ */
+/* ============ Navigation ============
+   Tab chính: Dashboard → Kanji → Từ vựng → Ngữ pháp → Sổ tay → Cài đặt.
+   Kanji có 3 sub-tab (Bộ thủ / Kanji theo cấp độ / Ôn tập); Từ vựng và
+   Ngữ pháp mỗi mục 2 sub-tab (Lý thuyết / Ôn tập). Panel Ôn tập là MỘT
+   khối DOM duy nhất (#study-panel), được di chuyển (appendChild) vào
+   host của sub-tab Ôn tập đang mở — không nhân đôi logic. */
 let currentView='dashboard';
+let kanjiSub='explorer', vocabSub='theory', grammarSub='theory';
+let panelHost='kanji';
 function navigate(view){
   currentView=view;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+view));
   document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===view));
   window.scrollTo({top:0});
   if(view==='dashboard') renderDashboard();
-  if(view==='kanji') renderKanji();
-  if(view==='radicals') renderRadicals();
-  if(view==='vocab') renderVocab();
-  if(view==='grammar') renderGrammar();
+  if(view==='kanji') renderKanjiSub();
+  if(view==='vocab') renderVocabSub();
+  if(view==='grammar') renderGrammarSub();
   if(view==='notebook') renderNotes();
-  if(view==='study') renderStudyHome();
+  if(view==='settings'){ applySettings(); renderPinCard(); }
 }
 document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.nav)));
+function renderKanjiSub(){
+  document.querySelectorAll('[data-ksub]').forEach(c=>c.classList.toggle('active', c.dataset.ksub===kanjiSub));
+  $('ksub-radicals').style.display = kanjiSub==='radicals'?'block':'none';
+  $('ksub-explorer').style.display = kanjiSub==='explorer'?'block':'none';
+  $('ksub-review').style.display = kanjiSub==='review'?'block':'none';
+  if(kanjiSub==='radicals') renderRadicals();
+  if(kanjiSub==='explorer') renderKanji();
+  if(kanjiSub==='review') enterReview('kanji');
+}
+function setKanjiSub(sub){ kanjiSub=sub; if(currentView!=='kanji') navigate('kanji'); else renderKanjiSub(); }
+function renderVocabSub(){
+  document.querySelectorAll('[data-vsub]').forEach(c=>c.classList.toggle('active', c.dataset.vsub===vocabSub));
+  $('vsub-theory').style.display = vocabSub==='theory'?'block':'none';
+  $('vsub-review').style.display = vocabSub==='review'?'block':'none';
+  if(vocabSub==='theory') renderVocab();
+  if(vocabSub==='review') enterReview('vocab');
+}
+function setVocabSub(sub){ vocabSub=sub; if(currentView!=='vocab') navigate('vocab'); else renderVocabSub(); }
+function renderGrammarSub(){
+  document.querySelectorAll('[data-gsub]').forEach(c=>c.classList.toggle('active', c.dataset.gsub===grammarSub));
+  $('gsub-theory').style.display = grammarSub==='theory'?'block':'none';
+  $('gsub-review').style.display = grammarSub==='review'?'block':'none';
+  if(grammarSub==='theory') renderGrammar();
+  if(grammarSub==='review') enterReview('grammar');
+}
+function setGrammarSub(sub){ grammarSub=sub; if(currentView!=='grammar') navigate('grammar'); else renderGrammarSub(); }
+document.querySelectorAll('[data-ksub]').forEach(b=>b.addEventListener('click',()=>setKanjiSub(b.dataset.ksub)));
+document.querySelectorAll('[data-vsub]').forEach(b=>b.addEventListener('click',()=>setVocabSub(b.dataset.vsub)));
+document.querySelectorAll('[data-gsub]').forEach(b=>b.addEventListener('click',()=>setGrammarSub(b.dataset.gsub)));
+function moveStudyPanel(host){
+  const panel=$('study-panel'), target=$(host+'-review-host');
+  if(panel && target && panel.parentNode!==target) target.appendChild(panel);
+}
+function enterReview(host){
+  panelHost=host;
+  moveStudyPanel(host);
+  if(typeof practice!=='undefined') practice.scope=host;
+  syncStudyWeeks();
+  if(session.mode==='practice') renderPracticeHome();
+  else if(session.mode==='exam') renderExamHome();
+  else if(!session.queue.length && session.tIdx>=session.typingQueue.length) renderStudyHome();
+}
+function gotoStudy(lv, week, onlyDue){
+  $('study-level').value=lv; syncStudyWeeks();
+  if(week!=null) $('study-week').value=week;
+  setKanjiSub('review');
+  startSession(!!onlyDue);
+}
+document.querySelectorAll('[data-open-full]').forEach(b=>b.addEventListener('click',()=>{
+  setKanjiSub('review'); setPracticeScope('full'); setModeTab('practice'); renderPracticeHome();
+}));
 
 /* ============ Settings ============ */
 function applySettings(){
@@ -475,12 +557,12 @@ function renderDashboard(){
       <button class="btn ghost sm" data-goto-week="${lv}|${esc(w)}" type="button">Học tuần này</button></div>`;
     }).join('');
   }).join('');
-  document.querySelectorAll('[data-goto-study]').forEach(b=>b.addEventListener('click',()=>{ $('study-level').value=b.dataset.gotoStudy; syncStudyWeeks(); navigate('study'); startSession(); }));
-  document.querySelectorAll('[data-goto-kanji]').forEach(b=>b.addEventListener('click',()=>{ setKanjiLevel(b.dataset.gotoKanji); navigate('kanji'); }));
-  document.querySelectorAll('[data-goto-week]').forEach(b=>b.addEventListener('click',()=>{ const [lv,w]=b.dataset.gotoWeek.split('|'); $('study-level').value=lv; syncStudyWeeks(); $('study-week').value=w; navigate('study'); startSession(); }));
+  document.querySelectorAll('[data-goto-study]').forEach(b=>b.addEventListener('click',()=>gotoStudy(b.dataset.gotoStudy)));
+  document.querySelectorAll('[data-goto-kanji]').forEach(b=>b.addEventListener('click',()=>{ setKanjiLevel(b.dataset.gotoKanji); kanjiSub='explorer'; navigate('kanji'); }));
+  document.querySelectorAll('[data-goto-week]').forEach(b=>b.addEventListener('click',()=>{ const [lv,w]=b.dataset.gotoWeek.split('|'); gotoStudy(lv, w); }));
 }
 $('inp-goal').addEventListener('change', e=>{ const v=Math.max(1,Math.min(100,parseInt(e.target.value)||10)); store.settings.goal=v; save(); renderDashboard(); });
-$('btn-review-due').addEventListener('click', ()=>{ $('study-level').value='ALL'; syncStudyWeeks(); navigate('study'); startSession(true); });
+$('btn-review-due').addEventListener('click', ()=>gotoStudy('ALL', null, true));
 
 /* ============ Kanji explorer ============ */
 let kLevel='N5';
@@ -967,31 +1049,63 @@ function genAny(lv){
   for(const t of shuffle(types)){ const q=genQuestion(t, lv); if(q) return q; }
   return null;
 }
+/* Phạm vi dạng bài theo sub-tab Ôn tập: Kanji → dạng ①② (Moji: đọc/chọn chữ),
+   Từ vựng → ③④⑤ (Moji-Goi), Ngữ pháp → ⑥⑦⑧ (Bunpou). Phạm vi 'full' mở đủ
+   10 dạng (gồm ⑨ đọc hiểu, ⑩ nghe hiểu) — cùng một engine, không nhân đôi. */
+const PRACTICE_SCOPES={
+  kanji:   { label:'Kanji',   types:['kanji-reading','orthography'] },
+  vocab:   { label:'Từ vựng', types:['context','paraphrase','usage'] },
+  grammar: { label:'Ngữ pháp', types:['gform','ordering','textgrammar'] },
+  full:    { label:'Tất cả',  types:['kanji-reading','orthography','context','paraphrase','usage','gform','ordering','textgrammar','readingq','listening'] },
+};
+const TYPE_LABEL=Object.fromEntries(PRACTICE_TYPES.filter(([k])=>k!=='mix'));
+function genScopeQuestion(scope, type, lv){
+  if(type && type!=='mix') return genQuestion(type, lv);
+  if(scope==='full') return genAny(lv);
+  const types=(PRACTICE_SCOPES[scope]||PRACTICE_SCOPES.kanji).types;
+  for(const t of shuffle(types)){ const q=genQuestion(t, lv); if(q) return q; }
+  return null;
+}
+function setPracticeScope(scope){ practice.scope=scope; practice.type='mix'; }
 function studyLevelOrNull(){
   const lv=$('study-level').value;
   return JLPT_LEVELS.includes(lv)? lv : null;
 }
 
 /* ============ Practice mode ============ */
-let practice={ type:'mix', score:0, total:0, cur:null, answered:false };
+let practice={ scope:'kanji', type:'mix', score:0, total:0, cur:null, answered:false };
+function practiceChipsHtml(){
+  if(practice.scope==='full')
+    return PRACTICE_TYPES.map(([k,l])=>`<button class="chip ${k===practice.type?'active':''}" data-ptype="${k}" type="button">${l}</button>`).join('');
+  const sc=PRACTICE_SCOPES[practice.scope]||PRACTICE_SCOPES.kanji;
+  const chips=[['mix',`🔀 Trộn (${sc.label})`], ...sc.types.map(t=>[t, TYPE_LABEL[t]||t]), ['__full','🌐 Đủ 10 dạng + Đọc/Nghe']];
+  return chips.map(([k,l])=>`<button class="chip ${k===practice.type?'active':''}" data-ptype="${k}" type="button">${l}</button>`).join('');
+}
 function renderPracticeHome(){
   stopExamTimer();
   const lv=studyLevelOrNull();
   const area=$('study-area');
   if(!lv){ area.innerHTML='<div class="empty">Hãy chọn một cấp độ cụ thể (N5–N2) ở ô cấp độ phía trên để luyện theo dạng bài JLPT — chế độ “Tất cả” chỉ dùng cho Flashcard/Gõ cách đọc.</div>'; return; }
-  practice={ type:'mix', score:0, total:0, cur:null, answered:false };
+  const scope=practice.scope||'kanji';
+  const scopeTypes = scope==='full' ? PRACTICE_SCOPES.full.types : (PRACTICE_SCOPES[scope]||PRACTICE_SCOPES.kanji).types;
+  const keepType = (practice.type && practice.type!=='mix' && scopeTypes.includes(practice.type)) ? practice.type : 'mix';
+  practice={ scope, type:keepType, score:0, total:0, cur:null, answered:false };
   area.innerHTML=`
-    <p class="muted" style="text-align:center">Luyện <strong>${lv}</strong> theo dạng bài JLPT — trả lời xong có giải thích ngay. Đúng ${practice.score}/${practice.total} câu.</p>
+    <p class="muted" style="text-align:center">Luyện <strong>${lv}</strong> theo dạng bài JLPT — phạm vi: <strong>${esc((PRACTICE_SCOPES[scope]||{}).label||scope)}</strong>. Trả lời xong có giải thích ngay. Đúng ${practice.score}/${practice.total} câu.</p>
     <div class="chips" style="justify-content:center" id="practice-types">
-      ${PRACTICE_TYPES.map(([k,l])=>`<button class="chip ${k===practice.type?'active':''}" data-ptype="${k}" type="button">${l}</button>`).join('')}
+      ${practiceChipsHtml()}
     </div>
     <div id="practice-area" style="margin-top:14px"></div>`;
-  area.querySelectorAll('[data-ptype]').forEach(b=>b.addEventListener('click',()=>{ practice.type=b.dataset.ptype; renderPracticeHome(); nextPractice(); }));
+  area.querySelectorAll('[data-ptype]').forEach(b=>b.addEventListener('click',()=>{
+    if(b.dataset.ptype==='__full'){ setPracticeScope('full'); }
+    else practice.type=b.dataset.ptype;
+    renderPracticeHome(); nextPractice();
+  }));
   nextPractice();
 }
 function nextPractice(){
   const lv=studyLevelOrNull(); if(!lv) return;
-  practice.cur = practice.type==='mix'? genAny(lv) : genQuestion(practice.type, lv);
+  practice.cur = genScopeQuestion(practice.scope, practice.type, lv);
   practice.answered=false;
   renderPracticeQ();
 }
@@ -1219,63 +1333,76 @@ renderRadCats();
 syncStudyWeeks();
 renderDashboard();
 
-/* ============ PIN lock (per-device, opt-in) ============ */
-/* Khóa "lịch sự" trên từng trình duyệt/máy: PIN chỉ lưu dạng hash+salt ở khóa
-   localStorage riêng, KHÔNG đụng vào store tiến độ nihongoNoteV2. */
-const PIN_KEY='nihongoNotePinV1';
+/* ============ PIN lock — MỘT mã PIN duy nhất do admin đặt ============ */
+/* === APP_PIN: parent inserts real salt+hash here === */
+/* APP_PIN: hash của mã PIN admin duy nhất do chủ web đặt (SHA-256 của salt + ":" + PIN). Đổi PIN = thay hash này rồi build lại. */
+/* Cách tính hash (phải khớp tuyệt đối với pinVerify):
+     hash = SHA-256 dạng hex chữ thường của chuỗi:  salt + ":" + PIN
+   Kiểm chứng ưu tiên crypto.subtle (SHA-256); khi không có crypto.subtle
+   thì dùng sha256Sync() thuần JS bên dưới — cả hai cho cùng một kết quả. */
+const APP_PIN = { salt: 'nihongo-note-pin-v1', hash: '9807aa8bf71131edb8ac4ab2b57ba5f4b4ea1f2f52ac9f58540bc497889ab8e2', algo: 'sha256' };
 const PIN_SESSION='nihongoNoteUnlocked';
+const PIN_OLD_KEY='nihongoNotePinV1'; // khóa của bản PIN theo máy (đợt trước) — chỉ để dọn dẹp khi khởi động, không còn dùng để mở khóa
 let pinFails=0, pinCooldownUntil=0;
-function pinLoad(){ try{ const r=localStorage.getItem(PIN_KEY); return r?JSON.parse(r):null; }catch(e){ return null; } }
-function pinSaveRecord(rec){ try{ localStorage.setItem(PIN_KEY, JSON.stringify(rec)); }catch(e){} }
-function pinRemoveRecord(){ try{ localStorage.removeItem(PIN_KEY); }catch(e){} }
-function pinResetLock(){ pinRemoveRecord(); } // quên PIN: chỉ xóa khóa, giữ nguyên nihongoNoteV2
-function pinNewSalt(){
-  try{ const a=new Uint8Array(12); crypto.getRandomValues(a); return [...a].map(x=>x.toString(16).padStart(2,'0')).join(''); }
-  catch(e){ return 's'+Math.random().toString(36).slice(2)+Date.now().toString(36); }
-}
-function pinFallbackHash(str){ // FNV-1a + djb2, đồng bộ — chỉ dùng khi không có crypto.subtle (bối cảnh không an toàn)
-  let h1=0x811c9dc5, h2=5381;
-  for(let i=0;i<str.length;i++){ const c=str.charCodeAt(i); h1=Math.imul(h1^c,0x01000193)>>>0; h2=(Math.imul(h2,33)^c)>>>0; }
-  return 'fnv'+h1.toString(16).padStart(8,'0')+h2.toString(16).padStart(8,'0');
-}
-function pinAlgo(){ return (typeof crypto!=='undefined' && crypto.subtle && crypto.subtle.digest)?'sha256':'fnv'; }
-async function pinHash(salt, pin, algo){
-  if(algo==='sha256' && typeof crypto!=='undefined' && crypto.subtle && crypto.subtle.digest){
-    const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(salt+':'+pin));
-    return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+function pinCleanupOld(){ try{ localStorage.removeItem(PIN_OLD_KEY); }catch(e){} }
+/* SHA-256 thuần JS (đồng bộ) — dự phòng khi crypto.subtle không khả dụng
+   (bối cảnh không an toàn). Đã đối chiếu khớp với crypto.subtle. */
+function sha256Sync(input){
+  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const s=unescape(encodeURIComponent(String(input)));
+  const bytes=[];
+  for(let i=0;i<s.length;i++) bytes.push(s.charCodeAt(i)&0xff);
+  const bitLen=s.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  bytes.push(0,0,0,0,(bitLen>>>24)&0xff,(bitLen>>>16)&0xff,(bitLen>>>8)&0xff,bitLen&0xff);
+  const w=new Array(64);
+  for(let b=0;b<bytes.length;b+=64){
+    for(let t=0;t<16;t++) w[t]=((bytes[b+t*4]<<24)|(bytes[b+t*4+1]<<16)|(bytes[b+t*4+2]<<8)|bytes[b+t*4+3])|0;
+    for(let t=16;t<64;t++){
+      const s0=(((w[t-15]>>>7)|(w[t-15]<<25))^((w[t-15]>>>18)|(w[t-15]<<14))^(w[t-15]>>>3))|0;
+      const s1=(((w[t-2]>>>17)|(w[t-2]<<15))^((w[t-2]>>>19)|(w[t-2]<<13))^(w[t-2]>>>10))|0;
+      w[t]=(w[t-16]+s0+w[t-7]+s1)|0;
+    }
+    let a=H[0],b2=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let t=0;t<64;t++){
+      const S1=(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))|0;
+      const ch=(e&f)^(~e&g);
+      const temp1=(h+S1+ch+K[t]+w[t])|0;
+      const S0=(((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))|0;
+      const maj=(a&b2)^(a&c)^(b2&c);
+      const temp2=(S0+maj)|0;
+      h=g; g=f; f=e; e=(d+temp1)|0; d=c; c=b2; b2=a; a=(temp1+temp2)|0;
+    }
+    H=[(H[0]+a)|0,(H[1]+b2)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
   }
-  return pinFallbackHash(salt+':'+pin);
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
 }
-async function pinCreate(pin){
-  const algo=pinAlgo(), salt=pinNewSalt();
-  const rec={ salt, hash:await pinHash(salt,pin,algo), algo };
-  pinSaveRecord(rec); return rec;
+async function pinHashValue(str){
+  if(typeof crypto!=='undefined' && crypto.subtle && crypto.subtle.digest){
+    try{
+      const buf=await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    }catch(e){ /* rơi xuống sha256Sync */ }
+  }
+  return sha256Sync(str);
 }
 async function pinVerify(pin){
-  const rec=pinLoad(); if(!rec||!rec.hash) return false;
-  return (await pinHash(rec.salt, pin, rec.algo||'fnv'))===rec.hash;
+  if(!APP_PIN || !APP_PIN.hash) return false;
+  const h=await pinHashValue(String(APP_PIN.salt)+':'+String(pin==null?'':pin).trim());
+  return h===APP_PIN.hash;
 }
-function pinValidateNew(pin, confirm){
-  if(!/^\d{4,6}$/.test(pin||'')) return 'PIN phải gồm 4–6 chữ số.';
-  if(pin!==confirm) return 'Hai lần nhập PIN chưa khớp nhau.';
-  return null;
-}
-function pinSkip(){ pinSaveRecord({ skipped:true }); }
 function pinGateState(){
-  const rec=pinLoad();
-  if(!rec) return 'setup';
-  if(rec.skipped) return 'unlocked';
-  if(rec.hash){ try{ return sessionStorage.getItem(PIN_SESSION)==='1'?'unlocked':'locked'; }catch(e){ return 'locked'; } }
-  return 'setup';
+  try{ return sessionStorage.getItem(PIN_SESSION)==='1'?'unlocked':'locked'; }
+  catch(e){ return 'locked'; }
 }
 function pinSetUnlocked(){ try{ sessionStorage.setItem(PIN_SESSION,'1'); }catch(e){} }
-function pinLockNow(){ try{ sessionStorage.removeItem(PIN_SESSION); }catch(e){} pinShowOverlay('lock'); }
-function pinShowOverlay(mode){
+function pinLockNow(){ try{ sessionStorage.removeItem(PIN_SESSION); }catch(e){} pinShowOverlay(); }
+function pinShowOverlay(){
   const ov=$('pin-overlay'); if(!ov) return;
   ov.classList.add('open'); document.body.classList.add('pin-on');
-  $('pin-setup').style.display = mode==='setup'?'block':'none';
-  $('pin-lock').style.display = mode==='lock'?'block':'none';
-  const inp = mode==='setup'? $('pin-setup-1') : $('pin-lock-input');
+  const inp=$('pin-lock-input');
   if(inp) setTimeout(()=>{ try{ inp.focus(); }catch(e){} }, 30);
 }
 function pinHideOverlay(){
@@ -1283,17 +1410,11 @@ function pinHideOverlay(){
   ov.classList.remove('open'); document.body.classList.remove('pin-on');
 }
 function pinShake(){ const p=$('pin-panel'); if(!p) return; p.classList.remove('shake'); void p.offsetWidth; p.classList.add('shake'); }
-async function pinSetupSubmit(){
-  const err=pinValidateNew($('pin-setup-1').value.trim(), $('pin-setup-2').value.trim());
-  if(err){ $('pin-setup-err').textContent=err; pinShake(); return; }
-  await pinCreate($('pin-setup-1').value.trim());
-  pinSetUnlocked(); pinHideOverlay(); renderPinCard();
-}
 async function pinUnlockSubmit(){
   const now=Date.now();
   if(now<pinCooldownUntil){ $('pin-lock-err').textContent='Bạn đã nhập sai nhiều lần. Chờ '+Math.ceil((pinCooldownUntil-now)/1000)+' giây rồi thử lại.'; return; }
-  const ok=await pinVerify($('pin-lock-input').value.trim());
-  if(ok){ pinFails=0; pinSetUnlocked(); $('pin-lock-input').value=''; $('pin-lock-err').textContent=''; pinHideOverlay(); renderPinCard(); return; }
+  const ok=await pinVerify($('pin-lock-input').value);
+  if(ok){ pinFails=0; pinSetUnlocked(); $('pin-lock-input').value=''; $('pin-lock-err').textContent=''; pinHideOverlay(); return; }
   pinFails++;
   $('pin-lock-input').value=''; pinShake();
   if(pinFails>=5){ pinCooldownUntil=Date.now()+30000; pinFails=0; $('pin-lock-err').textContent='Sai PIN 5 lần liên tiếp — khóa tạm 30 giây.'; }
@@ -1301,66 +1422,19 @@ async function pinUnlockSubmit(){
 }
 function renderPinCard(){
   const box=$('pin-card-body'); if(!box) return;
-  const rec=pinLoad();
-  if(rec && rec.hash){
-    box.innerHTML=`
-      <p class="muted" style="line-height:1.6">Trạng thái: <strong>đang bật</strong> trên trình duyệt/máy này. Mỗi máy tự đặt PIN riêng, không đồng bộ.</p>
-      <input class="pininput" id="pin-cur" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN hiện tại" aria-label="PIN hiện tại" style="letter-spacing:4px;font-size:17px">
-      <input class="pininput" id="pin-new" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN mới (4–6 số)" aria-label="PIN mới" style="letter-spacing:4px;font-size:17px">
-      <input class="pininput" id="pin-confirm" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Nhập lại PIN mới" aria-label="Nhập lại PIN mới" style="letter-spacing:4px;font-size:17px">
-      <div class="pinerr" id="pin-mgmt-msg"></div>
-      <div class="chips" style="margin-top:4px">
-        <button class="btn sm" id="btn-pin-change" type="button">Đổi PIN</button>
-        <button class="btn ghost sm" id="btn-pin-off" type="button">Tắt khóa PIN</button>
-        <button class="btn ghost sm" id="btn-pin-locknow" type="button">🔒 Khóa ngay</button>
-      </div>`;
-    $('btn-pin-change').addEventListener('click', async ()=>{
-      const msg=$('pin-mgmt-msg');
-      if(!await pinVerify($('pin-cur').value.trim())){ msg.textContent='PIN hiện tại không đúng.'; return; }
-      const err=pinValidateNew($('pin-new').value.trim(), $('pin-confirm').value.trim());
-      if(err){ msg.textContent=err; return; }
-      await pinCreate($('pin-new').value.trim()); pinSetUnlocked();
-      msg.style.color='var(--ok)'; msg.textContent='Đã đổi PIN xong.';
-    });
-    $('btn-pin-off').addEventListener('click', async ()=>{
-      const msg=$('pin-mgmt-msg');
-      if(!await pinVerify($('pin-cur').value.trim())){ msg.textContent='Nhập đúng PIN hiện tại để tắt khóa.'; return; }
-      pinSkip(); msg.style.color='var(--ok)'; msg.textContent='Đã tắt khóa PIN trên máy này.'; renderPinCard();
-    });
-    $('btn-pin-locknow').addEventListener('click', ()=>pinLockNow());
-  } else {
-    box.innerHTML=`
-      <p class="muted" style="line-height:1.6">Trạng thái: <strong>chưa bật</strong>. Đặt PIN 4–6 chữ số để lần mở web sau trên máy này phải nhập PIN mới vào học được. Khóa chỉ có tác dụng trên máy này và không phải bảo mật tuyệt đối.</p>
-      <input class="pininput" id="pin-set-1" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN mới (4–6 số)" aria-label="PIN mới" style="letter-spacing:4px;font-size:17px">
-      <input class="pininput" id="pin-set-2" type="password" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="Nhập lại PIN" aria-label="Nhập lại PIN" style="letter-spacing:4px;font-size:17px">
-      <div class="pinerr" id="pin-mgmt-msg"></div>
-      <button class="btn sm" id="btn-pin-set" type="button">Đặt mã PIN</button>`;
-    $('btn-pin-set').addEventListener('click', async ()=>{
-      const msg=$('pin-mgmt-msg');
-      const err=pinValidateNew($('pin-set-1').value.trim(), $('pin-set-2').value.trim());
-      if(err){ msg.textContent=err; return; }
-      await pinCreate($('pin-set-1').value.trim()); pinSetUnlocked(); renderPinCard();
-    });
-  }
+  const unlocked=pinGateState()==='unlocked';
+  box.innerHTML=`
+    <p class="muted" style="line-height:1.6">Trạng thái: <strong>đang bật</strong> — web dùng <strong>một mã PIN duy nhất do admin đặt</strong>: mở web bằng máy nào cũng chỉ cần nhập đúng mã PIN đó là vào được. ${unlocked?'Phiên trình duyệt này đã mở khóa.':'Phiên trình duyệt này chưa mở khóa.'}</p>
+    <p class="muted" style="line-height:1.6">Mã PIN được nhúng sẵn trong file web dưới dạng hash (SHA-256), không lưu PIN gốc. Muốn <strong>đổi mã PIN</strong> thì admin phải cập nhật lại file web — không đổi PIN ngay trong trang này được. Quên PIN thì liên hệ admin để được cấp lại.</p>
+    <button class="btn ghost sm" id="btn-pin-locknow" type="button">🔒 Khóa ngay</button>`;
+  $('btn-pin-locknow').addEventListener('click', ()=>pinLockNow());
 }
 function pinInit(){
+  pinCleanupOld(); // dọn record PIN theo máy của bản cũ (nếu có) — không dùng nữa
   renderPinCard();
-  $('btn-pin-setup').addEventListener('click', pinSetupSubmit);
-  $('btn-pin-skip').addEventListener('click', ()=>{ pinSkip(); pinHideOverlay(); renderPinCard(); });
   $('btn-pin-unlock').addEventListener('click', pinUnlockSubmit);
-  ['pin-setup-1','pin-setup-2'].forEach(id=>$(id).addEventListener('keydown', e=>{ if(e.key==='Enter') pinSetupSubmit(); }));
   $('pin-lock-input').addEventListener('keydown', e=>{ if(e.key==='Enter') pinUnlockSubmit(); });
-  $('pin-forgot-link').addEventListener('click', e=>{ e.preventDefault(); $('pin-forgot').style.display='block'; });
-  $('btn-pin-forgot-1').addEventListener('click', ()=>{ $('pin-forgot-confirm').style.display='block'; });
-  $('btn-pin-forgot-2').addEventListener('click', ()=>{
-    pinResetLock();
-    $('pin-forgot').style.display='none'; $('pin-forgot-confirm').style.display='none';
-    $('pin-lock-input').value=''; $('pin-lock-err').textContent='';
-    pinShowOverlay('setup');
-  });
-  const st=pinGateState();
-  if(st==='setup') pinShowOverlay('setup');
-  else if(st==='locked') pinShowOverlay('lock');
+  if(pinGateState()==='locked') pinShowOverlay();
 }
 pinInit();
 
