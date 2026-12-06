@@ -14,7 +14,7 @@ Web tĩnh (1 file `index.html` duy nhất, không cần build, không cần serv
 - **Từ vựng N5–N2: 1.417 từ** (N5 — 374, N4 — 311, N3 — 367, N2 — 365), nhóm theo **chủ đề** (N5: 10 chủ đề, N4: 9, N3: 11, N2: 11), lọc theo Cấp độ → Chủ đề, có ô tìm kiếm. Mỗi từ có cách đọc, từ loại, nghĩa tiếng Việt, cụm từ đi kèm và 1 câu ví dụ kèm bản dịch.
 - **Ngữ pháp N5–N2: 317 mẫu** (N5 — 64, N4 — 71, N3 — 76, N2 — 106), mỗi mẫu có cấu trúc kết hợp, nghĩa, ghi chú sắc thái tiếng Việt và ví dụ song ngữ; lọc theo cấp độ + tìm kiếm.
 - Giao diện tiếng Việt, có **chế độ tối**, bật/tắt bản dịch ví dụ, dùng tốt trên điện thoại (thanh điều hướng dưới) và máy tính (sidebar).
-- **Cấu trúc tab chính** (theo đúng thứ tự này ở cả sidebar và thanh điều hướng dưới): **Trang chủ (Dashboard) → Kanji → Từ vựng → Ngữ pháp → Sổ tay → Cài đặt**.
+- **Cấu trúc tab chính** (theo đúng thứ tự này ở cả sidebar và thanh điều hướng dưới): **Dashboard → Kanji → Từ vựng → Ngữ pháp → Sổ tay → Cài đặt**.
   - **Kanji** có 3 sub-tab: **Bộ thủ (214)** · **Kanji theo cấp độ** (tra cứu/lọc Tuần–Chủ đề) · **Ôn tập** (flashcard SRS, gõ cách đọc, các dạng bài đọc Kanji/chọn chữ Kanji).
   - **Từ vựng** có 2 sub-tab: **Lý thuyết** (tra cứu theo cấp/chủ đề) · **Ôn tập** (các dạng bài *文字・語彙 — Moji-Goi*: điền từ theo ngữ cảnh, diễn đạt lại, cách dùng/cụm từ đi kèm).
   - **Ngữ pháp** có 2 sub-tab: **Lý thuyết** (tra cứu mẫu câu) · **Ôn tập** (các dạng bài *文法 — Bunpou*: chọn dạng ngữ pháp, sắp xếp câu ★, ngữ pháp trong đoạn văn).
