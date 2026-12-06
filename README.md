@@ -7,7 +7,8 @@ Web tĩnh (1 file `index.html` duy nhất, không cần build, không cần serv
 - **Ôn tập SRS (lặp lại ngắt quãng)**: phiên học gồm xem chi tiết → flashcard tự chấm 4 mức (Quên/Khó/Được/Dễ) → gõ cách đọc hiragana → quiz Moji-Goi sinh tự động từ toàn bộ dữ liệu. Tiến độ, lịch ôn, chuỗi ngày học (streak) và sổ tay đều lưu bằng `localStorage` trên trình duyệt.
 - **Tra cứu Kanji**: tìm kiếm theo chữ / Hán-Việt (gõ không dấu cũng được) / nghĩa / On-Kun, lọc theo Cấp độ → Tuần → Chủ đề, xem chi tiết có phát âm TTS (ja-JP) và khung tập viết tự do.
 - **214 bộ thủ Kangxi** chia 8 nhóm, có tìm kiếm và lọc bộ cốt lõi (đánh dấu ★).
-- **Từ vựng & ngữ pháp N5–N2** (dữ liệu gốc, đang bổ sung tiếp), có ô tìm kiếm.
+- **Từ vựng N5–N2: 1.417 từ** (N5 — 374, N4 — 311, N3 — 367, N2 — 365), nhóm theo **chủ đề** (N5: 10 chủ đề, N4: 9, N3: 11, N2: 11), lọc theo Cấp độ → Chủ đề, có ô tìm kiếm. Mỗi từ có cách đọc, từ loại, nghĩa tiếng Việt, cụm từ đi kèm và 1 câu ví dụ kèm bản dịch.
+- **Ngữ pháp N5–N2: 317 mẫu** (N5 — 64, N4 — 71, N3 — 76, N2 — 106), mỗi mẫu có cấu trúc kết hợp, nghĩa, ghi chú sắc thái tiếng Việt và ví dụ song ngữ; lọc theo cấp độ + tìm kiếm.
 - Giao diện tiếng Việt, có **chế độ tối**, bật/tắt bản dịch ví dụ, dùng tốt trên điện thoại (thanh điều hướng dưới) và máy tính (sidebar).
 
 ## Cách dùng với GitHub Pages
@@ -24,7 +25,8 @@ Mở `index.html` trực tiếp bằng trình duyệt (file://) cũng chạy đ�
 
 - **Danh sách Kanji theo cấp JLPT**: phân cấp theo bảng **Test Content Specifications** của JLPT truyền thống (thứ tự chữ N3: số 285–608, N2: số 609–1023, tổng tích lũy 1.023 chữ), đối chiếu chéo 100% với trường cấp độ JLPT cũ của **KANJIDIC2**. JLPT không công bố danh sách chính thức từ sau 2010, nên mọi danh sách hiện hành đều là tái cấu trúc cộng đồng; bản này giữ cùng một hệ phân cấp cho cả bốn cấp để tránh trùng/thiếu chữ giữa các cấp.
 - **Âm On/Kun, số nét, số hiệu bộ thủ**: **KANJIDIC2** (EDRDG — Electronic Dictionary Research and Development Group), qua bản JSON của dự án jmdict-simplified, và đối chiếu với **kanjiapi.dev**.
-- **214 bộ thủ, từ vựng, ngữ pháp**: dữ liệu gốc của tác giả web (bản Nihongo Note trước).
+- **214 bộ thủ**: dữ liệu gốc của tác giả web (bản Nihongo Note trước).
+- **Từ vựng & ngữ pháp**: gồm 13 từ + 9 mẫu gốc của tác giả web, phần còn lại do Nihongo Note tự biên soạn. **Phạm vi** từ/mẫu theo các bộ giáo trình phổ biến (Minna no Nihongo, Soumatome, Shinkanzen Master) — danh sách từ và mẫu ngữ pháp là dữ kiện phạm vi học; toàn bộ nghĩa tiếng Việt, ghi chú sắc thái, cụm từ đi kèm, câu ví dụ và bản dịch đều tự viết, **không sao chép** nguyên văn câu ví dụ/giải thích của bất kỳ giáo trình nào.
 - **Âm Hán-Việt, nghĩa tiếng Việt, câu ví dụ, bản dịch và mẹo nhớ**: do Nihongo Note tự biên soạn. Nội dung **không sao chép** nguyên văn câu ví dụ/giải thích của bất kỳ giáo trình nào (Soumatome, Kanji Look & Learn chỉ là tham chiếu về nhịp học và phân nhóm chủ đề).
 
 Dữ liệu từ điển EDRDG được dùng theo giấy phép Creative Commons Attribution-ShareAlike (CC BY-SA).
