@@ -188,19 +188,19 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
     <button class="navbtn active" data-nav="dashboard" type="button">🏠 Dashboard</button>
     <button class="navbtn" data-nav="kanji" type="button">🈳 Kanji</button>
     <div class="subnav" data-subnav="kanji">
-      <button class="subbtn" data-ksub="radicals" type="button">🧩 Bộ thủ (214)</button>
-      <button class="subbtn" data-ksub="explorer" type="button">🈳 Kanji theo cấp độ</button>
+      <button class="subbtn" data-ksub="radicals" type="button" title="214 bộ thủ Kangxi">🧩 Bộ thủ</button>
+      <button class="subbtn" data-ksub="explorer" type="button" title="Kanji theo cấp độ">🈳 Theo cấp</button>
       <button class="subbtn" data-ksub="review" type="button">🔁 Ôn tập</button>
     </div>
     <button class="navbtn" data-nav="vocab" type="button">📚 Từ vựng</button>
     <div class="subnav" data-subnav="vocab">
       <button class="subbtn" data-vsub="theory" type="button">📚 Lý thuyết</button>
-      <button class="subbtn" data-vsub="review" type="button">📝 Ôn tập (Moji-Goi)</button>
+      <button class="subbtn" data-vsub="review" type="button" title="Ôn tập Moji-Goi — chữ & từ vựng JLPT">📝 Ôn tập</button>
     </div>
     <button class="navbtn" data-nav="grammar" type="button">✏️ Ngữ pháp</button>
     <div class="subnav" data-subnav="grammar">
       <button class="subbtn" data-gsub="theory" type="button">✏️ Lý thuyết</button>
-      <button class="subbtn" data-gsub="review" type="button">📝 Ôn tập (Bunpou)</button>
+      <button class="subbtn" data-gsub="review" type="button" title="Ôn tập Bunpou — ngữ pháp JLPT">📝 Ôn tập</button>
     </div>
     <button class="navbtn" data-nav="notebook" type="button">📓 Sổ tay</button>
     <button class="navbtn" data-nav="settings" type="button">⚙️ Cài đặt</button>
@@ -214,13 +214,13 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <p class="sub">Ôn đúng lịch quên (SRS) quan trọng hơn học nhiều. Hãy dọn sạch hàng chờ ôn trước khi học chữ mới.</p>
       <p class="muted"><span class="core-star">★</span> = cốt lõi, ưu tiên học trước.</p>
       <div class="grid c3">
-        <div class="card"><h3>⏰ Đến hạn ôn hôm nay</h3><div class="big-num" id="dash-due">0</div><p class="muted">chữ đã đến lịch ôn lại</p><button class="btn accent" id="btn-review-due" type="button">Ôn ngay</button></div>
-        <div class="card"><h3>🔥 Chuỗi ngày học (streak)</h3><div class="big-num" id="dash-streak">0</div><p class="muted">ngày liên tiếp có học/ôn</p><p class="muted" id="dash-today-count"></p></div>
-        <div class="card"><h3>🎯 Mục tiêu hôm nay</h3><div class="big-num"><span id="dash-goal-done">0</span>/<span id="dash-goal">10</span></div><div class="progress gold"><i id="dash-goal-bar" style="width:0%"></i></div><label class="muted">Mục tiêu ngày (lượt học/ôn): <input type="number" id="inp-goal" min="1" max="100" value="10"></label></div>
+        <div class="card"><h3>⏰ Đến hạn</h3><div class="big-num" id="dash-due">0</div><p class="muted">chữ đến hạn ôn</p><button class="btn accent" id="btn-review-due" type="button" title="Ôn ngay các chữ đến hạn">↻ Ôn</button></div>
+        <div class="card"><h3>🔥 Streak</h3><div class="big-num" id="dash-streak">0</div><p class="muted">ngày học liên tiếp</p><p class="muted" id="dash-today-count"></p></div>
+        <div class="card"><h3>🎯 Mục tiêu</h3><div class="big-num"><span id="dash-goal-done">0</span>/<span id="dash-goal">10</span></div><div class="progress gold"><i id="dash-goal-bar" style="width:0%"></i></div><label class="muted">Mục tiêu/ngày: <input type="number" id="inp-goal" min="1" max="100" value="10"></label></div>
       </div>
-      <h2>Tiến độ theo cấp độ</h2>
+      <h2>Tiến độ theo cấp</h2>
       <div class="grid c2" id="dash-levels"></div>
-      <h2>Học chữ mới theo tuần</h2>
+      <h2>Học theo tuần</h2>
       <div class="grid c2" id="dash-weeks"></div>
     </section>
 
@@ -229,8 +229,8 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <h1>🈳 Kanji</h1>
       <p class="sub">Ba phần: <strong>Bộ thủ (214)</strong> để nắm nền tảng, <strong>Kanji theo cấp độ</strong> để tra cứu &amp; học theo tuần, và <strong>Ôn tập</strong> (flashcard SRS, gõ cách đọc, luyện thi JLPT).</p>
       <div class="chips subtabs-row" style="margin:0 0 16px">
-        <button class="chip" data-ksub="radicals" type="button">🧩 Bộ thủ (214)</button>
-        <button class="chip active" data-ksub="explorer" type="button">🈳 Kanji theo cấp độ</button>
+        <button class="chip" data-ksub="radicals" type="button" title="214 bộ thủ Kangxi">🧩 Bộ thủ</button>
+        <button class="chip active" data-ksub="explorer" type="button" title="Kanji theo cấp độ">🈳 Theo cấp</button>
         <button class="chip" data-ksub="review" type="button">🔁 Ôn tập</button>
       </div>
       <div id="ksub-radicals" style="display:none">
@@ -272,13 +272,13 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <div class="chips" style="margin-bottom:12px">
         <select class="sel" id="study-level" aria-label="Cấp độ ôn tập"><option value="N5">N5</option><option value="N4">N4</option><option value="N3">N3</option><option value="N2">N2</option><option value="ALL">Tất cả (N5–N2)</option></select>
         <select class="sel" id="study-week" aria-label="Tuần học"></select>
-        <button class="btn sm" id="btn-start-session" type="button">▶ Bắt đầu phiên (đến hạn + chữ mới)</button>
+        <button class="btn sm" id="btn-start-session" type="button" title="Bắt đầu phiên: chữ đến hạn + chữ mới">▶ Bắt đầu</button>
       </div>
       <div class="chips" id="study-mode-tabs">
         <button class="chip active" data-mode="flash" type="button">🃏 Flashcard</button>
         <button class="chip" data-mode="typing" type="button">⌨️ Gõ cách đọc</button>
-        <button class="chip" data-mode="practice" type="button">📝 Luyện theo dạng bài</button>
-        <button class="chip" data-mode="exam" type="button">🧪 Thi thử mini</button>
+        <button class="chip" data-mode="practice" type="button" title="Luyện theo dạng bài JLPT">📝 Luyện tập</button>
+        <button class="chip" data-mode="exam" type="button" title="Thi thử mini theo cấu trúc JLPT">🧪 Thi thử</button>
       </div>
       <div id="study-area" style="margin-top:16px"></div>
       <div class="card" style="margin-top:22px">
@@ -297,7 +297,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <h1>📚 Từ vựng</h1>
       <div class="chips subtabs-row" style="margin:0 0 16px">
         <button class="chip active" data-vsub="theory" type="button">📚 Lý thuyết</button>
-        <button class="chip" data-vsub="review" type="button">📝 Ôn tập (Moji-Goi)</button>
+        <button class="chip" data-vsub="review" type="button" title="Ôn tập Moji-Goi — chữ & từ vựng JLPT">📝 Ôn tập</button>
       </div>
       <div id="vsub-theory">
       <p class="sub">1.417 từ vựng cốt lõi theo cấp độ và chủ đề, kèm cụm từ đi kèm và ví dụ song ngữ (N5: 374 · N4: 311 · N3: 367 · N2: 365). Phạm vi theo các bộ giáo trình phổ biến (Minna no Nihongo, Soumatome, Shinkanzen Master).</p>
@@ -311,7 +311,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       </div>
       <div id="vsub-review" style="display:none">
         <p class="sub">Ôn tập từ vựng theo đúng dạng bài <strong>文字・語彙 (Moji-Goi)</strong> trong đề JLPT: điền từ theo ngữ cảnh, diễn đạt lại （言い換え）, cách dùng / cụm từ đi kèm. Panel luyện tập bên dưới là panel dùng chung của cả web — mở rộng ra còn có “Trộn tất cả” (đủ 10 dạng bài), đọc hiểu, nghe hiểu và thi thử mini.</p>
-        <p><button class="btn ghost sm" data-open-full type="button">🌐 Mở panel đầy đủ (đọc hiểu · nghe hiểu · thi thử mini)</button></p>
+        <p><button class="btn ghost sm" data-open-full type="button" title="Mở panel đầy đủ: đọc hiểu · nghe hiểu · thi thử mini">🌐 Panel đầy đủ</button></p>
         <div id="vocab-review-host"></div>
       </div>
     </section>
@@ -321,7 +321,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <h1>✏️ Ngữ pháp</h1>
       <div class="chips subtabs-row" style="margin:0 0 16px">
         <button class="chip active" data-gsub="theory" type="button">✏️ Lý thuyết</button>
-        <button class="chip" data-gsub="review" type="button">📝 Ôn tập (Bunpou)</button>
+        <button class="chip" data-gsub="review" type="button" title="Ôn tập Bunpou — ngữ pháp JLPT">📝 Ôn tập</button>
       </div>
       <div id="gsub-theory">
       <p class="sub">317 mẫu ngữ pháp cốt lõi theo cấp độ, có cấu trúc, sắc thái và ví dụ kèm bản dịch (N5: 64 · N4: 71 · N3: 76 · N2: 106). Phạm vi theo các bộ giáo trình phổ biến (Minna no Nihongo, Soumatome, Shinkanzen Master).</p>
@@ -334,7 +334,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       </div>
       <div id="gsub-review" style="display:none">
         <p class="sub">Ôn tập ngữ pháp theo đúng dạng bài <strong>文法 (Bunpou)</strong> trong đề JLPT: chọn dạng ngữ pháp, sắp xếp câu <span class="core-star">★</span> （文の組み立て）, ngữ pháp trong đoạn văn （文章の文法）. Panel luyện tập bên dưới là panel dùng chung của cả web — mở rộng ra còn có “Trộn tất cả” (đủ 10 dạng bài), đọc hiểu, nghe hiểu và thi thử mini.</p>
-        <p><button class="btn ghost sm" data-open-full type="button">🌐 Mở panel đầy đủ (đọc hiểu · nghe hiểu · thi thử mini)</button></p>
+        <p><button class="btn ghost sm" data-open-full type="button" title="Mở panel đầy đủ: đọc hiểu · nghe hiểu · thi thử mini">🌐 Panel đầy đủ</button></p>
         <div id="grammar-review-host"></div>
       </div>
     </section>
@@ -344,7 +344,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <h1>Sổ tay của bạn</h1>
       <p class="sub">Lưu chữ khó, từ hay mẫu câu bạn muốn nhớ. Dữ liệu lưu ngay trên trình duyệt này (localStorage).</p>
       <div class="card" style="margin-bottom:16px">
-        <h3>Thêm ghi chú mới</h3>
+        <h3>Thêm mới</h3>
         <div class="grid c2">
           <input class="searchbar" id="note-word" placeholder="Từ / Kanji (vd: 曖昧)">
           <input class="searchbar" id="note-reading" placeholder="Cách đọc (vd: あいまい)">
@@ -354,7 +354,7 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
         <div style="height:10px"></div>
         <textarea class="ta" id="note-text" rows="2" placeholder="Ghi chú thêm: ví dụ, mẹo nhớ..."></textarea>
         <div style="height:10px"></div>
-        <button class="btn" id="btn-note-add" type="button">＋ Lưu vào sổ tay</button>
+        <button class="btn" id="btn-note-add" type="button" title="Lưu vào sổ tay">＋ Lưu</button>
       </div>
       <div id="note-list"></div>
     
@@ -366,8 +366,8 @@ body.pin-on .layout,body.pin-on .topbar,body.pin-on .bottomnav{visibility:hidden
       <p class="sub">Tuỳ chọn hiển thị và khóa PIN. Các tuỳ chọn hiển thị được lưu ngay trên trình duyệt này.</p>
       <div class="card" style="margin-bottom:16px">
         <h3>🎛️ Hiển thị</h3>
-        <p><label class="toggle"><input type="checkbox" id="chk-theme"> Chế độ tối</label></p>
-        <p><label class="toggle"><input type="checkbox" id="chk-showvi" checked> Hiện bản dịch ví dụ</label></p>
+        <p><label class="toggle" title="Chế độ tối"><input type="checkbox" id="chk-theme"> 🌙 Dark mode</label></p>
+        <p><label class="toggle" title="Hiện bản dịch ví dụ"><input type="checkbox" id="chk-showvi" checked> Dịch ví dụ</label></p>
       </div>
       <div class="card">
         <h3>🔒 Mã PIN</h3>
@@ -564,15 +564,15 @@ function renderDashboard(){
   const goal = store.settings.goal||10, done = store.days[todayStr()]||0;
   $('dash-goal').textContent = goal; $('dash-goal-done').textContent = done;
   $('dash-goal-bar').style.width = Math.min(100, Math.round(done/goal*100))+'%';
-  $('dash-today-count').textContent = 'Hôm nay đã học/ôn: '+done+' lượt';
+  $('dash-today-count').textContent = 'Hôm nay: '+done+' lượt';
   $('inp-goal').value = goal;
   $('dash-levels').innerHTML = ['N5','N4','N3','N2'].map(lv=>{
     const s=levelStats(lv); const pct=s.total?Math.round(s.mastered/s.total*100):0; const pctSeen=s.total?Math.round(s.seen/s.total*100):0;
     return `<div class="card"><h3>${lv} — ${s.total} chữ</h3>
       <div class="progress"><i style="width:${pct}%"></i></div>
-      <p class="muted">Đã thuộc hẳn (ôn ≥ 21 ngày): ${s.mastered}/${s.total} (${pct}%) · Đã học: ${s.seen} (${pctSeen}%) · Đến hạn ôn: ${s.due}</p>
-      <button class="btn sm" data-goto-study="${lv}" type="button">Học / ôn ${lv}</button>
-      <button class="btn ghost sm" data-goto-kanji="${lv}" type="button">Xem danh sách</button></div>`;
+      <p class="muted" title="Đã thuộc hẳn (ôn ≥ 21 ngày) · Đã học · Đến hạn ôn">✓ DONE ${s.mastered}/${s.total} (${pct}%) · ▶ Học ${s.seen} (${pctSeen}%) · ↻ DUE ${s.due}</p>
+      <button class="btn sm" data-goto-study="${lv}" type="button" title="Học / ôn cấp ${lv}">Học ${lv}</button>
+      <button class="btn ghost sm" data-goto-kanji="${lv}" type="button" title="Xem danh sách Kanji ${lv}">Danh sách</button></div>`;
   }).join('');
   $('dash-weeks').innerHTML = ['N5','N4','N3','N2'].map(lv=>{
     const weeks=[...new Set(byLevel(lv).map(e=>e.week))];
@@ -581,8 +581,8 @@ function renderDashboard(){
       const seen=arr.filter(e=>prog(e.char)).length;
       return `<div class="card"><h3>${lv} · ${esc(w)}</h3><p class="muted">${esc(arr[0].topic)}${arr.length>1&&arr[arr.length-1].topic!==arr[0].topic?' → '+esc(arr[arr.length-1].topic):''}</p>
       <div class="progress"><i style="width:${Math.round(seen/arr.length*100)}%"></i></div>
-      <p class="muted">Đã học ${seen}/${arr.length} chữ</p>
-      <button class="btn ghost sm" data-goto-week="${lv}|${esc(w)}" type="button">Học tuần này</button></div>`;
+      <p class="muted" title="Đã học">▶ ${seen}/${arr.length} chữ</p>
+      <button class="btn ghost sm" data-goto-week="${lv}|${esc(w)}" type="button" title="Học tuần này">Học</button></div>`;
     }).join('');
   }).join('');
   document.querySelectorAll('[data-goto-study]').forEach(b=>b.addEventListener('click',()=>gotoStudy(b.dataset.gotoStudy)));
@@ -600,15 +600,15 @@ function setKanjiLevel(lv){
   const arr=byLevel(lv);
   const weeks=[...new Set(arr.map(e=>e.week))];
   const topics=[...new Set(arr.map(e=>e.topic))];
-  $('kanji-week-sel').innerHTML = '<option value="">Tất cả các tuần</option>'+weeks.map(w=>`<option>${esc(w)}</option>`).join('');
+  $('kanji-week-sel').innerHTML = '<option value="">Tất cả tuần</option>'+weeks.map(w=>`<option>${esc(w)}</option>`).join('');
   $('kanji-topic-sel').innerHTML = '<option value="">Tất cả chủ đề</option>'+topics.map(t=>`<option>${esc(t)}</option>`).join('');
 }
 document.querySelectorAll('#kanji-level-chips .chip').forEach(c=>c.addEventListener('click',()=>{ setKanjiLevel(c.dataset.level); renderKanji(); }));
 ['kanji-search','kanji-week-sel','kanji-topic-sel'].forEach(id=>{ $(id).addEventListener('input', renderKanji); $(id).addEventListener('change', renderKanji); });
 function statusBadge(e){
-  if(isMastered(e.char)) return '<span class="badge mastered">Đã thuộc</span>';
-  if(isDue(e.char)) return '<span class="badge due">Đến hạn ôn</span>';
-  if(prog(e.char)) return '<span class="badge">Đang học</span>';
+  if(isMastered(e.char)) return '<span class="badge mastered" title="Đã thuộc (chu kỳ ôn ≥ 21 ngày)">✓ DONE</span>';
+  if(isDue(e.char)) return '<span class="badge due" title="Đến hạn ôn">↻ DUE</span>';
+  if(prog(e.char)) return '<span class="badge" title="Đang học">▶ Học</span>';
   return '';
 }
 function renderKanji(){
@@ -622,7 +622,7 @@ function renderKanji(){
     const words=e.words.map(x=>x.w+' '+x.r+' '+x.g).join(' ');
     return norm(e.char+' '+e.hv+' '+e.meaning+' '+e.on+' '+e.kun+' '+words).includes(q);
   });
-  $('kanji-count').textContent = `Hiển thị ${filtered.length}/${arr.length} chữ`;
+  $('kanji-count').textContent = `${filtered.length}/${arr.length} chữ`;
   $('kanji-grid').innerHTML = filtered.map(e=>`<div class="kcard" data-char="${esc(e.char)}">${statusBadge(e)}
     <div class="kc jp">${esc(e.char)}</div><div class="khv">${esc(e.hv)}</div><div class="km">${esc(e.meaning)}</div>
     <div class="muted">${esc(e.week)} · ${e.strokes} nét</div></div>`).join('') || '<p class="muted">Không tìm thấy chữ nào khớp.</p>';
@@ -635,30 +635,30 @@ function openDetail(ch){
   const e=ALL.find(x=>x.char===ch); if(!e) return;
   const p=prog(ch);
   $('modal-box').innerHTML = `
-    <div style="text-align:right"><button class="btn ghost sm" id="m-close" type="button">✕ Đóng</button></div>
+    <div style="text-align:right"><button class="btn ghost sm" id="m-close" type="button" aria-label="Đóng">✕</button></div>
     <div class="big-char jp">${esc(e.char)}</div>
     <p style="text-align:center;margin:4px 0"><strong style="color:var(--accent)">${esc(e.hv)}</strong> · ${esc(e.level)} · ${esc(e.week)} · ${esc(e.topic)}</p>
-    <p style="text-align:center;margin:0"><button class="btn sm" id="m-tts" type="button">🔊 Nghe phát âm</button>
-    <button class="btn ghost sm" id="m-save" type="button">📓 Lưu sổ tay</button>
-    <button class="btn ghost sm" id="m-mark" type="button">${p?'↻ Đặt ôn lại hôm nay':'✓ Đánh dấu bắt đầu học'}</button></p>
+    <p style="text-align:center;margin:0"><button class="btn sm" id="m-tts" type="button" title="Nghe phát âm">🔊 Nghe</button>
+    <button class="btn ghost sm" id="m-save" type="button" title="Lưu vào sổ tay">📓 Lưu</button>
+    <button class="btn ghost sm" id="m-mark" type="button" title="Đánh dấu bắt đầu học / đặt ôn lại hôm nay">${p?'↻ Ôn hôm nay':'✓ Bắt đầu học'}</button></p>
     <dl class="kv">
-      <dt>Âm On</dt><dd class="jp">${esc(e.on)}</dd>
-      <dt>Âm Kun</dt><dd class="jp">${esc(e.kun)}</dd>
-      <dt>Số nét</dt><dd>${e.strokes} nét</dd>
-      <dt>Bộ / cấu tạo</dt><dd>${esc(e.radical)}</dd>
+      <dt>On</dt><dd class="jp">${esc(e.on)}</dd>
+      <dt>Kun</dt><dd class="jp">${esc(e.kun)}</dd>
+      <dt>Nét</dt><dd>${e.strokes} nét</dd>
+      <dt>Bộ</dt><dd>${esc(e.radical)}</dd>
       <dt>Nghĩa</dt><dd>${esc(e.meaning)}</dd>
       <dt>Mẹo nhớ</dt><dd>${esc(e.mnemonic)}</dd>
-      ${p?`<dt>Trạng thái SRS</dt><dd>Chu kỳ ôn: ${p.iv} ngày · Hạn ôn: ${esc(p.due)} · Đã ôn ${p.reps} lần</dd>`:''}
+      ${p?`<dt>SRS</dt><dd>Chu kỳ ôn: ${p.iv} ngày · Hạn ôn: ${esc(p.due)} · Đã ôn ${p.reps} lần</dd>`:''}
     </dl>
-    <h3>Từ ghép thường gặp</h3>
+    <h3>Từ ghép</h3>
     ${e.words.map(wd=>`<div class="wordrow"><span class="jp" style="font-size:18px;font-weight:700">${esc(wd.w)}</span> <span class="jp muted">${esc(wd.r)}</span> — ${esc(wd.g)} <button class="btn ghost sm" data-tts="${esc(wd.w)}" type="button">🔊</button></div>`).join('')}
     <h3>Ví dụ</h3>
     <p class="jp" style="font-size:17px;margin:6px 0">${esc(e.ex)} <button class="btn ghost sm" data-tts="${esc(e.ex)}" type="button">🔊</button></p>
     <p class="exvi muted" style="margin:2px 0">${esc(e.exVi)}</p>
-    <h3>Tập viết (vẽ tự do bằng chuột / ngón tay)</h3>
+    <h3>Tập viết</h3>
     <p class="muted">Chữ này có ${e.strokes} nét. Hãy nhìn chữ mẫu và vẽ lại vào khung dưới — đây là luyện viết tự do, web chưa chấm thứ tự nét tự động.</p>
     <canvas class="draw" id="draw-canvas" width="600" height="220"></canvas>
-    <p><button class="btn ghost sm" id="m-clear" type="button">🧹 Xóa khung vẽ</button></p>`;
+    <p><button class="btn ghost sm" id="m-clear" type="button" title="Xóa khung vẽ">🧹 Xóa</button></p>`;
   $('modalwrap').classList.add('open');
   $('m-close').addEventListener('click', closeModal);
   $('m-tts').addEventListener('click', ()=>speak(e.char));
@@ -688,7 +688,7 @@ function syncStudyWeeks(){
   const lv=$('study-level').value;
   const pool = lv==='ALL'? ALL : byLevel(lv);
   const weeks=[...new Set(pool.map(e=>e.week))];
-  $('study-week').innerHTML='<option value="">Tất cả các tuần</option>'+weeks.map(w=>`<option>${esc(w)}</option>`).join('');
+  $('study-week').innerHTML='<option value="">Tất cả tuần</option>'+weeks.map(w=>`<option>${esc(w)}</option>`).join('');
 }
 $('study-level').addEventListener('change', syncStudyWeeks);
 function studyPool(){
@@ -723,7 +723,7 @@ function renderStudyHome(){ syncStudyWeeks(); if(!session.queue.length){ $('stud
 function renderFlash(){
   const area=$('study-area');
   if(session.idx>=session.queue.length){
-    area.innerHTML=`<div class="empty">🎉 Đã hết thẻ trong phiên này (${session.queue.length} thẻ).<br><br><button class="btn" onclick="document.getElementById('btn-start-session').click()" type="button">Phiên mới</button> <button class="btn ghost" data-go="practice" type="button">Luyện theo dạng bài JLPT</button></div>`;
+    area.innerHTML=`<div class="empty">🎉 Đã hết thẻ trong phiên này (${session.queue.length} thẻ).<br><br><button class="btn" onclick="document.getElementById('btn-start-session').click()" type="button">Phiên mới</button> <button class="btn ghost" data-go="practice" type="button" title="Luyện theo dạng bài JLPT">Luyện tập JLPT</button></div>`;
     const b=area.querySelector('[data-go="practice"]'); if(b) b.addEventListener('click',()=>{ setModeTab('practice'); renderPracticeHome(); });
     return;
   }
@@ -739,13 +739,13 @@ function renderFlash(){
       <p class="muted">💡 ${esc(e.mnemonic)}</p>
       <p class="jp">${esc(e.ex)}</p><p class="exvi muted">${esc(e.exVi)}</p>
       <button class="btn ghost sm" id="fl-tts" type="button">🔊 Nghe ví dụ</button>`
-      :`<p class="muted">Hãy nhớ lại âm đọc và nghĩa, rồi lật thẻ.</p><button class="btn" id="fl-flip" type="button">🔄 Lật thẻ</button> <button class="btn ghost" id="fl-detail" type="button">Xem chi tiết</button>`}
+      :`<p class="muted">Hãy nhớ lại âm đọc và nghĩa, rồi lật thẻ.</p><button class="btn" id="fl-flip" type="button">🔄 Lật</button> <button class="btn ghost" id="fl-detail" type="button" title="Xem chi tiết">Chi tiết</button>`}
     </div>
     ${session.flipped?`<div class="rate-row">
-      <button class="rate r0" data-rate="0" type="button">Quên<small>ôn lại sau 1 ngày</small></button>
-      <button class="rate r1" data-rate="1" type="button">Khó<small>nhớ mang máng</small></button>
-      <button class="rate r2" data-rate="2" type="button">Được<small>nhớ đúng</small></button>
-      <button class="rate r3" data-rate="3" type="button">Dễ<small>thuộc làu</small></button></div>`:''}`;
+      <button class="rate r0" data-rate="0" type="button">Quên<small>1 ngày</small></button>
+      <button class="rate r1" data-rate="1" type="button">Khó<small>mơ hồ</small></button>
+      <button class="rate r2" data-rate="2" type="button">Được<small>đúng</small></button>
+      <button class="rate r3" data-rate="3" type="button">Dễ<small>làu</small></button></div>`:''}`;
   const flip=$('fl-flip'); if(flip) flip.addEventListener('click',()=>{ session.flipped=true; renderFlash(); });
   const det=$('fl-detail'); if(det) det.addEventListener('click',()=>openDetail(e.char));
   const tts=$('fl-tts'); if(tts) tts.addEventListener('click',()=>speak(e.ex));
@@ -769,7 +769,7 @@ function renderTyping(){
   if(session.tIdx>=session.typingQueue.length){ area.innerHTML='<div class="empty">⌨️ Đã xong lượt gõ cách đọc. Bấm tab Gõ cách đọc để làm lượt mới.</div>'; return; }
   const e=session.typingQueue[session.tIdx];
   area.innerHTML=`
-    <p class="muted" style="text-align:center">Câu ${session.tIdx+1}/${session.typingQueue.length} — gõ cách đọc (hiragana) của chữ</p>
+    <p class="muted" style="text-align:center">${session.tIdx+1}/${session.typingQueue.length} — Gõ cách đọc (kana)</p>
     <div class="study-card"><div class="sc jp">${esc(e.char)}</div>
     <p><strong style="color:var(--accent)">${esc(e.hv)}</strong> · ${esc(e.meaning)}</p>
     <input class="searchbar jp" id="ty-input" placeholder="vd: ひ / ニチ → gõ ひ hoặc にち" autocomplete="off" style="max-width:340px;text-align:center">
@@ -795,7 +795,7 @@ function renderTyping(){
    Mỗi câu: {section, type, label, prompt(HTML), passage?(HTML),
    opts:[{t, jp}], ans, explain, speak?, review?(HTML)}            */
 const JLPT_LEVELS=['N5','N4','N3','N2'];
-const SECTION_LABEL={ moji:'Phần 1 — 文字・語彙（Chữ & từ vựng）', grammar:'Phần 2 — 文法（Ngữ pháp）', reading:'Phần 3 — 読解（Đọc hiểu）', listening:'Phần 4 — 聴解（Nghe hiểu）' };
+const SECTION_LABEL={ moji:'P1 · 文字・語彙', grammar:'P2 · 文法', reading:'P3 · 読解', listening:'P4 · 聴解' };
 const EXAM_MINUTES={ N5:25, N4:25, N3:35, N2:35 };
 const vocabOf = lv => VOCAB[lv]||[];
 const grammarOf = lv => GRAMMAR[lv]||[];
@@ -855,7 +855,7 @@ function genKanjiReading(lv){
   readings.delete(w.r);
   const dis=sample([...readings],3);
   if(dis.length<3) return null;
-  return makeQ('moji','kanji-reading','Đọc cách đọc Kanji',
+  return makeQ('moji','kanji-reading','Đọc Kanji',
     `Từ <span class="jp" style="font-size:26px;font-weight:700">${esc(w.w)}</span> đọc là gì?`,
     w.r, dis, true,
     { explain:`${w.w} đọc là 「${w.r}」 — ${w.g||''}. (Chữ ${e.char} ${e.hv}: On ${e.on} · Kun ${e.kun})` });
@@ -867,7 +867,7 @@ function genOrthography(lv){
   const v=pickR(pool);
   const dis=sample(vocabOf(lv).filter(x=>hasKanji(x.word) && x.word!==v.word && x.reading!==v.reading),3).map(x=>x.word);
   if(dis.length<3) return null;
-  return makeQ('moji','orthography','Chọn chữ Kanji',
+  return makeQ('moji','orthography','Chọn chữ',
     `「<span class="jp" style="font-size:24px;font-weight:700">${esc(v.reading)}</span>」 viết bằng chữ Kanji là từ nào?`,
     v.word, dis, true,
     { explain:`${v.word}（${v.reading}）— ${v.meaning}. Ví dụ: ${v.ex} (${v.exVi})` });
@@ -883,7 +883,7 @@ function genContext(lv){
   const rest=vocabOf(lv).filter(x=>x.word!==v.word && !samePos.includes(x) && !blanked.includes(x.word));
   const dis=sample([...shuffle(samePos), ...shuffle(rest)],3).map(x=>x.word);
   if(dis.length<3) return null;
-  return makeQ('moji','context','Điền từ theo ngữ cảnh',
+  return makeQ('moji','context','Điền từ',
     `<span class="jp" style="font-size:18px">${esc(blanked)}</span><br>Chọn từ đúng để điền vào ＿＿＿:`,
     v.word, dis, true,
     { explain:`Đáp án: ${v.word}（${v.reading}）— ${v.meaning}. Câu đầy đủ: ${v.ex} (${v.exVi})` });
@@ -922,7 +922,7 @@ function genUsage(lv){
   const v=pickR(pool);
   const dis=sample(vocabOf(lv).filter(x=>x.word!==v.word && collJp(x.collocation) && !collJp(x.collocation).includes(v.word) && collJp(x.collocation)!==collJp(v.collocation)),3).map(x=>collJp(x.collocation));
   if(dis.length<3) return null;
-  return makeQ('moji','usage','Cách dùng — cụm từ đi kèm',
+  return makeQ('moji','usage','Cách dùng',
     `Từ 「<span class="jp" style="font-size:20px;font-weight:700">${esc(v.word)}</span>」 (${esc(v.reading)} — ${esc(v.meaning)}) thường đi kèm với cụm nào sau đây?`,
     collJp(v.collocation), dis, true,
     { explain:`Cụm đúng: ${v.collocation}. Ví dụ: ${v.ex} (${v.exVi})` });
@@ -936,7 +936,7 @@ function genGrammarForm(lv){
   const blanked=g.ex.replace(core,'＿＿＿');
   const dis=patternDistractors(lv, g, 3);
   if(dis.length<3) return null;
-  return makeQ('grammar','gform','Chọn dạng ngữ pháp',
+  return makeQ('grammar','gform','Chọn dạng',
     `<span class="jp" style="font-size:18px">${esc(blanked)}</span><br>Chọn mẫu ngữ pháp đúng để điền vào ＿＿＿:`,
     g.pattern, dis, true,
     { explain:`${g.pattern} — ${g.meaning}. ${g.nuance||''} Câu đầy đủ: ${g.ex} (${g.exVi})` });
@@ -1010,7 +1010,7 @@ function genTextGrammarSet(lv, passage, maxBlanks){
   const qs=used.map((u,i)=>{
     const dis=patternDistractors(lv, u.entry, 3);
     if(dis.length<3) return null;
-    return makeQ('grammar','textgrammar','Ngữ pháp trong đoạn văn',
+    return makeQ('grammar','textgrammar','Ngữ pháp đoạn văn',
       `Đọc đoạn văn và chọn mẫu đúng cho chỗ trống （${i+1}）:`,
       u.entry.pattern, dis, true,
       { passage: passageHtml, passageFirst: i===0,
@@ -1047,11 +1047,11 @@ function genListening(lv, item){
 const PRACTICE_TYPES=[
   ['mix','🔀 Trộn tất cả'],
   ['kanji-reading','Đọc Kanji'],
-  ['orthography','Chọn chữ Kanji'],
-  ['context','Điền từ theo ngữ cảnh'],
+  ['orthography','Chọn chữ'],
+  ['context','Điền từ'],
   ['paraphrase','Diễn đạt lại'],
-  ['usage','Cách dùng / cụm từ'],
-  ['gform','Chọn dạng ngữ pháp'],
+  ['usage','Cách dùng'],
+  ['gform','Chọn dạng'],
   ['ordering','Sắp xếp câu ★'],
   ['textgrammar','Ngữ pháp đoạn văn'],
   ['readingq','Đọc hiểu'],
@@ -1106,8 +1106,8 @@ function practiceChipsHtml(){
   if(practice.scope==='full')
     return PRACTICE_TYPES.map(([k,l])=>`<button class="chip ${k===practice.type?'active':''}" data-ptype="${k}" type="button">${l}</button>`).join('');
   const sc=PRACTICE_SCOPES[practice.scope]||PRACTICE_SCOPES.kanji;
-  const chips=[['mix',`🔀 Trộn (${sc.label})`], ...sc.types.map(t=>[t, TYPE_LABEL[t]||t]), ['__full','🌐 Đủ 10 dạng + Đọc/Nghe']];
-  return chips.map(([k,l])=>`<button class="chip ${k===practice.type?'active':''}" data-ptype="${k}" type="button">${l}</button>`).join('');
+  const chips=[['mix',`🔀 Trộn (${sc.label})`], ...sc.types.map(t=>[t, TYPE_LABEL[t]||t]), ['__full','🌐 Full 10 dạng']];
+  return chips.map(([k,l])=>`<button class="chip ${k===practice.type?'active':''}" data-ptype="${k}" type="button"${k==='__full'?' title="Đủ 10 dạng bài + đọc hiểu + nghe hiểu"':''}>${l}</button>`).join('');
 }
 function renderPracticeHome(){
   stopExamTimer();
@@ -1207,7 +1207,7 @@ function renderExamHome(){
       <p class="muted" style="text-align:left;line-height:1.7">Khoảng 26–28 câu theo đúng thứ tự đề JLPT: 文字・語彙 10 câu · 文法 8 câu · 読解 2 bài · 聴解 4 câu.<br>
       Thời gian: <strong>${EXAM_MINUTES[lv]} phút</strong> (hết giờ tự nộp bài). Trong lúc thi không có đáp án — nộp bài xong mới xem báo cáo từng phần và chữa bài chi tiết.<br>
       Mốc đạt mô phỏng: toàn bài ≥ 60% và mỗi phần ≥ 40% (ước lượng thu nhỏ, không phải thang điểm JLPT chính thức).</p>
-      <button class="btn accent" id="exam-start" type="button">▶ Bắt đầu thi ${lv}</button>
+      <button class="btn accent" id="exam-start" type="button" title="Bắt đầu thi thử ${lv}">▶ Thi ${lv}</button>
     </div>
     ${hist.length?`<h3 style="text-align:center">Lịch sử thi ${lv}</h3>${hist.map(h=>`<div class="item-card">📅 ${esc(h.date)} — Tổng: <strong>${h.pct}%</strong> (${h.correct}/${h.total}) · ${Object.entries(h.sections).map(([k,s])=>`${esc(SECTION_LABEL[k].split('（')[0])}: ${s.pct}%`).join(' · ')} · <strong>${h.pass?'✅ Đạt (mô phỏng)':'❌ Chưa đạt'}</strong></div>`).join('')}`:''}`;
   $('exam-start').addEventListener('click',()=>startExam(lv));
@@ -1237,7 +1237,7 @@ function renderExamRun(){
   }).join('');
   area.innerHTML=`
     <div class="exam-head"><span class="exam-timer" id="exam-timer">⏱ ${String(EXAM_MINUTES[exam.lv]).padStart(2,'0')}:00</span>
-      <span class="muted">Thi thử ${exam.lv} · Đã trả lời <strong id="exam-done">0</strong>/${exam.questions.length} câu</span>
+      <span class="muted">Thi thử ${exam.lv} · <strong id="exam-done">0</strong>/${exam.questions.length} câu</span>
       <span style="flex:1"></span>
       <button class="btn accent sm" id="exam-submit" type="button">📩 Nộp bài</button></div>
     ${blocks}`;
@@ -1264,7 +1264,7 @@ function submitExam(auto){
       <div class="big-num">${rep.pct}%</div>
       <p>Đúng <strong>${rep.correct}/${rep.total}</strong> câu · <strong>${rep.pass?'✅ Đạt mốc mô phỏng':'❌ Chưa đạt mốc mô phỏng'}</strong> (toàn bài ≥ 60% và mỗi phần ≥ 40%)</p>
       ${Object.entries(rep.sections).map(([k,s])=>`<p style="text-align:left;margin:8px 0 2px"><strong>${esc(SECTION_LABEL[k])}</strong>: ${s.correct}/${s.total} (${s.pct}%)</p><div class="progress"><i style="width:${s.pct}%"></i></div>`).join('')}
-      <p><button class="btn" id="exam-again" type="button">Thi đề mới</button> <button class="btn ghost" id="exam-history" type="button">Xem lịch sử thi</button></p>
+      <p><button class="btn" id="exam-again" type="button">Thi đề mới</button> <button class="btn ghost" id="exam-history" type="button" title="Xem lịch sử thi">Lịch sử</button></p>
     </div>
     <h3 style="text-align:center;margin-top:22px">Chữa bài chi tiết</h3>
     ${exam.questions.map((q,i)=>{
@@ -1299,7 +1299,7 @@ function renderRadicals(){
     if(!q) return true;
     return norm(ch+' '+name+' '+desc+' '+examples+' '+num).includes(q);
   });
-  $('rad-count').textContent=`Hiển thị ${items.length}/${RADICALS.length} bộ`;
+  $('rad-count').textContent=`${items.length}/${RADICALS.length} bộ`;
   $('rad-grid').innerHTML=items.map(r=>{ const [num,ch,name,strokes,desc,examples,isCore]=r;
     return `<div class="rcard"><div><span class="rc jp">${esc(ch.split('(')[0].trim())}</span> <span class="rn">${esc(name)}</span> ${isCore?'<span class="badge star core-star" title="Bộ cốt lõi" aria-label="Bộ cốt lõi">★</span>':''}</div>
     <div class="muted">Bộ số ${num} · ${strokes} nét</div><div class="rd">${esc(desc)}</div><div class="rd jp">Ví dụ: ${esc(examples)}</div></div>`; }).join('') || '<p class="muted">Không tìm thấy bộ thủ nào.</p>';
@@ -1318,7 +1318,7 @@ function renderVocab(){
   const sel=$('vocab-topic-sel');
   const topics=[...new Set((VOCAB[vLevel]||[]).map(v=>v.topic).filter(Boolean))];
   if(!topics.includes(vTopic)) vTopic='ALL';
-  sel.innerHTML='<option value="ALL">Tất cả chủ đề ('+(VOCAB[vLevel]||[]).length+')</option>'+topics.map(t=>`<option value="${esc(t)}" ${t===vTopic?'selected':''}>${esc(t)} (${(VOCAB[vLevel]||[]).filter(v=>v.topic===t).length})</option>`).join('');
+  sel.innerHTML='<option value="ALL">Tất cả ('+(VOCAB[vLevel]||[]).length+')</option>'+topics.map(t=>`<option value="${esc(t)}" ${t===vTopic?'selected':''}>${esc(t)} (${(VOCAB[vLevel]||[]).filter(v=>v.topic===t).length})</option>`).join('');
   const q=norm($('vocab-search').value);
   const arr=(VOCAB[vLevel]||[]).filter(v=>(vTopic==='ALL'||v.topic===vTopic)&&(!q||norm(v.word+' '+v.reading+' '+v.meaning+' '+(v.pos||'')+' '+(v.topic||'')).includes(q)));
   $('vocab-list').innerHTML=arr.map(v=>`<div class="item-card"><span class="ttl jp">${esc(v.word)}</span> <span class="jp muted">${esc(v.reading)}</span> <span class="badge" style="position:static">${esc(v.pos||'')}</span> <span class="badge" style="position:static">${esc(v.topic||'')}</span>
@@ -1332,7 +1332,7 @@ function renderGrammar(){
   const q=norm($('grammar-search').value);
   const arr=(GRAMMAR[gLevel]||[]).filter(g=>!q||norm(g.pattern+' '+g.meaning+' '+(g.form||'')).includes(q));
   $('grammar-list').innerHTML=arr.map(g=>`<div class="item-card"><span class="ttl jp">${esc(g.pattern)}</span>
-    <div class="muted">Cấu trúc: <span class="jp">${esc(g.form||'')}</span></div><div>${esc(g.meaning)}</div>
+    <div class="muted">Form: <span class="jp">${esc(g.form||'')}</span></div><div>${esc(g.meaning)}</div>
     <div class="muted">${esc(g.nuance||'')}</div>
     <div class="jp" style="margin-top:6px">${esc(g.ex||'')}</div><div class="exvi muted">${esc(g.exVi||'')}</div></div>`).join('') || '<div class="empty">Chưa có dữ liệu / không tìm thấy.</div>';
 }
@@ -1344,7 +1344,7 @@ function renderNotes(){
   if(!store.notes.length){ list.innerHTML='<div class="empty">Sổ tay đang trống. Thêm ghi chú ở form trên, hoặc mở chi tiết một Kanji rồi bấm “Lưu sổ tay”.</div>'; return; }
   list.innerHTML=store.notes.map((n,i)=>`<div class="item-card"><span class="ttl jp">${esc(n.word)}</span> <span class="jp muted">${esc(n.reading||'')}</span>
     <div>${esc(n.meaning||'')}</div><div class="muted">${esc(n.text||'')}</div>
-    <div class="muted">${n.kind==='kanji'?'Kanji đã lưu':'Ghi chú tự thêm'} · ${esc(n.at||'')}</div>
+    <div class="muted">${n.kind==='kanji'?'Kanji':'Ghi chú'} · ${esc(n.at||'')}</div>
     <button class="btn ghost sm" data-del-note="${i}" type="button">🗑 Xóa</button></div>`).join('');
   list.querySelectorAll('[data-del-note]').forEach(b=>b.addEventListener('click',()=>{ store.notes.splice(parseInt(b.dataset.delNote),1); save(); renderNotes(); }));
 }

@@ -15,13 +15,44 @@ Web tĩnh (1 file `index.html` duy nhất, không cần build, không cần serv
 - **Ngữ pháp N5–N2: 317 mẫu** (N5 — 64, N4 — 71, N3 — 76, N2 — 106), mỗi mẫu có cấu trúc kết hợp, nghĩa, ghi chú sắc thái tiếng Việt và ví dụ song ngữ; lọc theo cấp độ + tìm kiếm.
 - Giao diện tiếng Việt, có **chế độ tối**, bật/tắt bản dịch ví dụ, dùng tốt trên điện thoại (thanh điều hướng dưới) và máy tính (sidebar).
 - **Cấu trúc tab chính** (theo đúng thứ tự này ở cả sidebar và thanh điều hướng dưới): **Dashboard → Kanji → Từ vựng → Ngữ pháp → Sổ tay → Cài đặt**.
-  - **Kanji** có 3 sub-tab: **Bộ thủ (214)** · **Kanji theo cấp độ** (tra cứu/lọc Tuần–Chủ đề) · **Ôn tập** (flashcard SRS, gõ cách đọc, các dạng bài đọc Kanji/chọn chữ Kanji).
-  - **Từ vựng** có 2 sub-tab: **Lý thuyết** (tra cứu theo cấp/chủ đề) · **Ôn tập** (các dạng bài *文字・語彙 — Moji-Goi*: điền từ theo ngữ cảnh, diễn đạt lại, cách dùng/cụm từ đi kèm).
-  - **Ngữ pháp** có 2 sub-tab: **Lý thuyết** (tra cứu mẫu câu) · **Ôn tập** (các dạng bài *文法 — Bunpou*: chọn dạng ngữ pháp, sắp xếp câu ★, ngữ pháp trong đoạn văn).
+  - **Kanji** có 3 sub-tab: **Bộ thủ** · **Theo cấp** (tra cứu/lọc Tuần–Chủ đề) · **Ôn tập** (flashcard SRS, gõ cách đọc, các dạng bài đọc Kanji/chọn chữ).
+  - **Từ vựng** có 2 sub-tab: **Lý thuyết** (tra cứu theo cấp/chủ đề) · **Ôn tập** (các dạng bài *文字・語彙 — Moji-Goi*: điền từ, diễn đạt lại, cách dùng).
+  - **Ngữ pháp** có 2 sub-tab: **Lý thuyết** (tra cứu mẫu câu) · **Ôn tập** (các dạng bài *文法 — Bunpou*: chọn dạng, sắp xếp câu ★, ngữ pháp đoạn văn).
   - Panel luyện tập là **một panel dùng chung**: từ sub-tab Ôn tập của Từ vựng/Ngữ pháp có nút mở panel đầy đủ (trộn tất cả 10 dạng bài, đọc hiểu, nghe hiểu, thi thử mini) — panel này nằm ở Kanji → Ôn tập và được liên kết sang, không nhân đôi.
   - Các sub-tab nằm **ngay trong sidebar bên trái**, lồng dưới tab chính tương ứng (chỉ khối của mục đang mở mới xổ xuống); trên điện thoại (sidebar ẩn) sub-tab hiện thành một hàng gọn ở đầu nội dung. Vùng nội dung chính không còn thanh sub-tab nữa.
   - **Sổ tay** chỉ còn ghi chú cá nhân. Mọi công tắc hiển thị (chế độ tối, hiện bản dịch ví dụ) và quản lý khóa PIN nằm ở tab **Cài đặt**; sidebar bên trái chỉ còn điều hướng.
   - Dấu **★** (cốt lõi) được tô **vàng gold (#FFB300)** cho dễ nhìn — áp dụng ở huy hiệu bộ thủ, chip lọc “★ Cốt lõi”, dòng chú giải ở Dashboard và cả vị trí ★ trong câu hỏi sắp xếp câu.
+  - **Nhãn giao diện được rút gọn** (icon + tối đa ~2 từ) cho đỡ rối; nhãn đầy đủ vẫn còn trong `title` (di chuột/chạm giữ để xem). Bảng đối chiếu cũ → mới:
+
+    | Khu vực | Nhãn cũ | Nhãn mới |
+    |---|---|---|
+    | Huy hiệu trạng thái (thẻ Kanji + Dashboard) | Đang học | ▶ Học |
+    | | Đã thuộc | ✓ DONE |
+    | | Đến hạn ôn | ↻ DUE |
+    | Sub-tab Kanji | Bộ thủ (214) | Bộ thủ |
+    | | Kanji theo cấp độ | Theo cấp |
+    | Sub-tab Từ vựng / Ngữ pháp | Ôn tập (Moji-Goi) / Ôn tập (Bunpou) | Ôn tập |
+    | Tab chế độ ôn tập | Luyện theo dạng bài | Luyện tập |
+    | | Thi thử mini | Thi thử |
+    | Nút Dashboard | Ôn ngay | ↻ Ôn |
+    | | Học / ôn N5… | Học N5… |
+    | | Xem danh sách | Danh sách |
+    | | Học tuần này | Học |
+    | Nút phiên học | Bắt đầu phiên (đến hạn + chữ mới) | ▶ Bắt đầu |
+    | Chip phạm vi luyện tập | Đủ 10 dạng + Đọc/Nghe | 🌐 Full 10 dạng |
+    | Dạng bài (chip + nhãn câu hỏi) | Chọn chữ Kanji | Chọn chữ |
+    | | Đọc cách đọc Kanji | Đọc Kanji |
+    | | Điền từ theo ngữ cảnh | Điền từ |
+    | | Cách dùng / cụm từ · Cách dùng — cụm từ đi kèm | Cách dùng |
+    | | Chọn dạng ngữ pháp | Chọn dạng |
+    | | Ngữ pháp trong đoạn văn | Ngữ pháp đoạn văn |
+    | Đầu mục phần thi | Phần 1 — 文字・語彙（Chữ & từ vựng）… | P1 · 文字・語彙 … |
+    | Cài đặt | Chế độ tối | 🌙 Dark mode |
+    | | Hiện bản dịch ví dụ | Dịch ví dụ |
+    | Modal chi tiết Kanji | Âm On / Âm Kun / Số nét / Bộ / cấu tạo / Trạng thái SRS | On / Kun / Nét / Bộ / SRS |
+    | | Nghe phát âm · Lưu sổ tay · Xóa khung vẽ | 🔊 Nghe · 📓 Lưu · 🧹 Xóa |
+    | Đếm số mục | Hiển thị X/Y chữ (bộ) | X/Y chữ (bộ) |
+    | Bộ lọc | Tất cả các tuần | Tất cả tuần |
 
 ## Cách dùng với GitHub Pages
 
