@@ -2,11 +2,11 @@
 
 Web tĩnh (1 file `index.html` duy nhất, không cần build, không cần server) hỗ trợ **tự học tiếng Nhật**:
 
-- **Kanji cốt lõi đầy đủ theo JLPT thang mới: N5 — 103 chữ, N4 — 181 chữ** (tổng 284 chữ), chia theo **chủ đề** và **tuần học** (6 tuần/cấp, nhịp kiểu Soumatome; nhóm chủ đề tham chiếu cách chia bài của Kanji Look & Learn). N3/N2 đang bổ sung.
+- **Kanji cốt lõi đầy đủ theo phân cấp JLPT truyền thống: N5 — 103 chữ, N4 — 181 chữ, N3 — 324 chữ, N2 — 415 chữ** (tổng **1.023 chữ**), chia theo **chủ đề** và **tuần học** (6 tuần/cấp, nhịp kiểu Soumatome; nhóm chủ đề tham chiếu cách chia bài của Kanji Look & Learn).
 - Mỗi chữ có: âm Hán-Việt, On/Kun, số nét, bộ/cấu tạo, nghĩa tiếng Việt, mẹo nhớ, ít nhất 2 từ ghép (kèm cách đọc + nghĩa), 1 câu ví dụ **và bản dịch tiếng Việt**.
 - **Ôn tập SRS (lặp lại ngắt quãng)**: phiên học gồm xem chi tiết → flashcard tự chấm 4 mức (Quên/Khó/Được/Dễ) → gõ cách đọc hiragana → quiz Moji-Goi sinh tự động từ toàn bộ dữ liệu. Tiến độ, lịch ôn, chuỗi ngày học (streak) và sổ tay đều lưu bằng `localStorage` trên trình duyệt.
 - **Tra cứu Kanji**: tìm kiếm theo chữ / Hán-Việt (gõ không dấu cũng được) / nghĩa / On-Kun, lọc theo Cấp độ → Tuần → Chủ đề, xem chi tiết có phát âm TTS (ja-JP) và khung tập viết tự do.
-- **214 bộ thủ Kangxi** chia 8 nhóm, có tìm kiếm và lọc bộ cốt lõi.
+- **214 bộ thủ Kangxi** chia 8 nhóm, có tìm kiếm và lọc bộ cốt lõi (đánh dấu ★).
 - **Từ vựng & ngữ pháp N5–N2** (dữ liệu gốc, đang bổ sung tiếp), có ô tìm kiếm.
 - Giao diện tiếng Việt, có **chế độ tối**, bật/tắt bản dịch ví dụ, dùng tốt trên điện thoại (thanh điều hướng dưới) và máy tính (sidebar).
 
@@ -22,7 +22,7 @@ Mở `index.html` trực tiếp bằng trình duyệt (file://) cũng chạy đ�
 
 ## Nguồn dữ liệu & ghi công
 
-- **Danh sách Kanji theo cấp JLPT**: danh sách JLPT thang mới (N5: 103, N4: 181) của dự án **Tagaini Jisho** (nguồn tanos.co.uk / Jonathan Waller). JLPT không công bố danh sách chính thức từ sau 2010; đây là danh sách cộng đồng được dùng rộng rãi (cùng hệ với Jisho.org).
+- **Danh sách Kanji theo cấp JLPT**: phân cấp theo bảng **Test Content Specifications** của JLPT truyền thống (thứ tự chữ N3: số 285–608, N2: số 609–1023, tổng tích lũy 1.023 chữ), đối chiếu chéo 100% với trường cấp độ JLPT cũ của **KANJIDIC2**. JLPT không công bố danh sách chính thức từ sau 2010, nên mọi danh sách hiện hành đều là tái cấu trúc cộng đồng; bản này giữ cùng một hệ phân cấp cho cả bốn cấp để tránh trùng/thiếu chữ giữa các cấp.
 - **Âm On/Kun, số nét, số hiệu bộ thủ**: **KANJIDIC2** (EDRDG — Electronic Dictionary Research and Development Group), qua bản JSON của dự án jmdict-simplified, và đối chiếu với **kanjiapi.dev**.
 - **214 bộ thủ, từ vựng, ngữ pháp**: dữ liệu gốc của tác giả web (bản Nihongo Note trước).
 - **Âm Hán-Việt, nghĩa tiếng Việt, câu ví dụ, bản dịch và mẹo nhớ**: do Nihongo Note tự biên soạn. Nội dung **không sao chép** nguyên văn câu ví dụ/giải thích của bất kỳ giáo trình nào (Soumatome, Kanji Look & Learn chỉ là tham chiếu về nhịp học và phân nhóm chủ đề).
